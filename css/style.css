@@ -1,0 +1,6974 @@
+/* ==========================================================================
+   ATEST PLATFORMASI — ZAMONAVIY OQ DIZAYN VA LUCIDE ICON TIZIMI (css/style.css)
+   Versiya: 4.0 — Chap Vertikal Sidebar Navigatsiyasi, Ikki Bosqichli Profil,
+   3D Bloklanganlik Oynasi, Reklama Banneri, Vizual Savollar Tahlili va Responsive
+   (Kompyuter, Noutbuk, Planshet, Android, iPhone)
+   ========================================================================== */
+
+:root {
+    color-scheme: light;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --card-bg: #ffffff;
+    --card-hover: #f1f5f9;
+    --glass-bg: rgba(255, 255, 255, 0.96);
+    --border-color: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent-primary: #2563eb;
+    --accent-secondary: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --success-color: #059669;
+    --success-soft: #ecfdf5;
+    --success-glow: rgba(5, 150, 105, 0.22);
+    --warning-color: #d97706;
+    --warning-soft: #fffbeb;
+    --danger-color: #dc2626;
+    --danger-soft: #fef2f2;
+    --gold-color: #d97706;
+    --silver-color: #475569;
+    --bronze-color: #b45309;
+    --radius-xl: 20px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 16px 36px -8px rgba(15, 23, 42, 0.12);
+    --sidebar-width: 268px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+html, body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Times New Roman", Times, Georgia, serif;
+    min-height: 100vh;
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+button, input, textarea, select {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   LUCIDE SVG ICON SYSTEM UNIFORM STYLING
+   ========================================================================== */
+.lucide-icon {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-box-accent {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-box-hero {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px auto;
+}
+
+.pulse-hero-icon {
+    animation: heroPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes heroPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.2); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+}
+
+/* ==========================================================================
+   1-BOSQICH: TEZKOR RO'YXATDAN O'TISH VA TANISHTIRUV EKRANI
+   ========================================================================== */
+.onboarding-screen {
+    min-height: 100vh;
+    width: 100%;
+    background: radial-gradient(circle at top right, #eff6ff 0%, #ffffff 55%, #f8fafc 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    position: relative;
+    z-index: 1500;
+}
+
+.onboarding-container {
+    width: 100%;
+    max-width: 520px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 34px 30px;
+    box-shadow: var(--shadow-lg);
+    animation: onboardingStepEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.onboarding-main-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.onboarding-main-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.form-input-lg {
+    min-height: 52px;
+    font-size: 17.5px;
+    font-weight: 700;
+}
+
+.btn-lg-action {
+    min-height: 50px;
+    font-size: 17px;
+}
+
+.onboarding-examples-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+}
+
+.example-chip {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--accent-primary);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.example-chip:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+}
+
+.auth-switch-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.onboarding-step {
+    animation: onboardingStepEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes onboardingStepEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.onboarding-progress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.onboarding-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   YANGI CHAP USTUNLI NAVIGATSIYA VA SAYT LAYOUTI (SIDEBAR + WORKSPACE)
+   ========================================================================== */
+.app-shell-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--bg-secondary);
+}
+
+.app-sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    background: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 18px 14px;
+    z-index: 1000;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 6px 16px 6px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 14px;
+}
+
+.sidebar-section-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    padding: 6px 10px;
+    margin-bottom: 4px;
+}
+
+.sidebar-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.sidebar-admin-section {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-item {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-size: 15.5px;
+    font-weight: 700;
+    text-align: left;
+    position: relative;
+}
+
+.nav-item .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    flex-shrink: 0;
+}
+
+.nav-item .nav-label {
+    flex: 1;
+    line-height: 1.25;
+}
+
+.nav-badge {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--danger-color);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+}
+
+.nav-item:hover {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+    transform: translateX(2px);
+}
+
+.nav-item:active {
+    transform: scale(0.98);
+}
+
+.nav-item.active {
+    color: var(--accent-primary);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-item.nav-create-btn {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+}
+
+.nav-item.nav-create-btn:hover {
+    color: #ffffff;
+    filter: brightness(1.06);
+}
+
+.nav-item.nav-create-btn.active {
+    color: #ffffff;
+    border-color: var(--accent-secondary);
+}
+
+.sidebar-footer-box {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.sidebar-status-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.sidebar-status-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.sidebar-status-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.app-main-workspace {
+    flex: 1;
+    min-width: 0;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 18px 22px calc(48px + env(safe-area-inset-bottom, 0px)) 22px;
+    width: 100%;
+}
+
+/* Sahifalar almashganda silliq animatsiya */
+main#view-home,
+.app-main-workspace > section {
+    animation: viewFadeSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes viewFadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.mobile-only-btn,
+.mobile-menu-trigger,
+.header-brand-mobile {
+    display: none;
+}
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 990;
+}
+
+/* ==========================================================================
+   HEADER VA FOYDALANUVCHI HOLATI STIKERLARI
+   ========================================================================== */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+}
+
+.header-left-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    flex-shrink: 0;
+}
+
+.logo-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.3px;
+    line-height: 1.1;
+}
+
+.logo-subtitle {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    display: block;
+    margin-top: 2px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.role-pill {
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--warning-soft);
+    color: var(--warning-color);
+    border: 1px solid #fde68a;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.role-pill.full-pill {
+    background: var(--success-soft);
+    color: var(--success-color);
+    border-color: #a7f3d0;
+}
+
+.role-pill.admin-pill {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #fde68a;
+}
+
+.reg-status-sticker {
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reg-status-sticker.sticker-quick {
+    background: var(--warning-soft);
+    color: var(--warning-color);
+    border: 1px solid #fde68a;
+}
+
+.reg-status-sticker.sticker-full {
+    background: var(--success-soft);
+    color: var(--success-color);
+    border: 1px solid #a7f3d0;
+}
+
+.reg-status-sticker.sticker-admin {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.icon-btn {
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: var(--card-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+}
+
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px 5px 6px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 42px;
+    transition: all 0.15s ease;
+}
+
+.user-chip:hover {
+    background: var(--card-hover);
+    border-color: var(--accent-border);
+}
+
+.user-avatar-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: #ffffff;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.user-name-sm {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   HOME REKLAMA BLOKI VA STANDART TANISHTIRUV QISMI
+   ========================================================================== */
+.home-ad-card {
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    border: 1.5px solid var(--accent-border);
+    border-radius: var(--radius-xl);
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-md);
+    animation: adBannerReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+}
+
+@keyframes adBannerReveal {
+    from { opacity: 0; transform: translateY(-10px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.home-ad-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.home-ad-layout.has-ad-image {
+    grid-template-columns: minmax(220px, 320px) 1fr;
+}
+
+.home-ad-img-wrap {
+    width: 100%;
+    max-height: 220px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.home-ad-img {
+    width: 100%;
+    height: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.home-ad-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-primary);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.home-ad-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.home-ad-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    white-space: pre-line;
+}
+
+.home-ad-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.home-hero-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+}
+
+.home-hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.home-hero-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-hero-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 720px;
+}
+
+.home-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.home-feature-item {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.home-feature-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.home-feature-sub {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   COMMON CARDS, BUTTONS & BADGES
+   ========================================================================== */
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.section-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.section-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.home-plus-btn {
+    min-width: 46px;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: 1px solid var(--accent-secondary);
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-plus-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+}
+
+.btn {
+    min-height: 44px;
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-weight: 700;
+    font-size: 15.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    text-decoration: none;
+}
+
+.btn-xs {
+    min-height: 34px;
+    padding: 5px 11px;
+    font-size: 13.5px;
+    border-radius: 9px;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+}
+
+.btn-secondary {
+    background: var(--bg-secondary);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--card-hover);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #059669, #047857);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    color: #ffffff;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: #ffffff;
+}
+
+.btn-danger-outline {
+    background: var(--danger-soft);
+    border: 1px solid #fecaca;
+    color: var(--danger-color);
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+    background: var(--danger-color);
+    color: #ffffff;
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    color: var(--accent-primary);
+    font-weight: 700;
+    font-size: 14.5px;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 2px 4px;
+}
+
+/* ==========================================================================
+   QUIZ CARDS & TEST CONSTRUCTOR
+   ========================================================================== */
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 16px;
+}
+
+.quiz-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.quiz-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-md);
+}
+
+.quiz-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    word-break: break-word;
+}
+
+.quiz-meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.meta-badge {
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.quiz-date {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.quiz-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr auto;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.creator-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+@media (min-width: 980px) {
+    .creator-layout {
+        grid-template-columns: 230px 1fr;
+        align-items: start;
+    }
+}
+
+.question-List-sidebar {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.question-stepper {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+@media (min-width: 980px) {
+    .question-stepper {
+        flex-direction: column;
+        max-height: 440px;
+        overflow-y: auto;
+    }
+}
+
+.step-pill {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.step-pill.active {
+    background: var(--accent-primary);
+    color: #ffffff;
+    border-color: var(--accent-primary);
+}
+
+.question-editor-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.editor-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.question-badge {
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.swipe-hint {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.question-textarea {
+    width: 100%;
+    min-height: 105px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 18px;
+    resize: vertical;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+.question-textarea:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.option-row {
+    display: grid;
+    grid-template-columns: 44px 44px 1fr 48px;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 8px;
+    transition: all 0.18s ease;
+}
+
+.option-row.is-correct-row {
+    border-color: var(--success-color);
+    background: var(--success-soft);
+}
+
+.opt-delete-btn, .opt-add-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.opt-delete-btn {
+    border: 1px solid #fecaca;
+    background: var(--danger-soft);
+    color: var(--danger-color);
+}
+
+.opt-delete-btn:hover:not(:disabled) {
+    background: var(--danger-color);
+    color: #ffffff;
+}
+
+.opt-add-btn {
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+}
+
+.opt-add-btn:hover:not(:disabled) {
+    background: var(--accent-primary);
+    color: #ffffff;
+}
+
+.opt-delete-btn:disabled, .opt-add-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.opt-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    outline: none;
+}
+
+.opt-correct-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2.5px solid var(--border-strong);
+    background: var(--bg-primary);
+    color: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+}
+
+.opt-correct-circle.selected {
+    background: var(--success-color);
+    border-color: var(--success-color);
+    color: #ffffff;
+    box-shadow: 0 0 12px var(--success-glow);
+    transform: scale(1.06);
+}
+
+/* ==========================================================================
+   PROFIL BO'LIMI VA 2-BOSQICH RO'YXATDAN O'TISH USLUBLARI
+   ========================================================================== */
+.profile-modern-container {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.profile-hero-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.profile-avatar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-avatar-large {
+    width: 84px;
+    height: 84px;
+    font-size: 28px;
+    font-weight: 700;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid var(--accent-border);
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.profile-avatar-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.profile-info-cell {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.profile-info-label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+.profile-info-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+.profile-edit-card {
+    margin-top: 16px;
+    border: 1.5px solid var(--accent-border);
+    animation: onboardingStepEnter 0.28s ease;
+}
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.login-suggestions-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.login-suggestions-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.login-suggestion-chip {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.login-suggestion-chip:hover {
+    background: var(--accent-primary);
+    color: #ffffff;
+}
+
+.profile-logout-zone {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: #fffafa;
+    border: 1px solid #fecaca;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   VIZUAL SAVOLLAR TAHLILI (YASHIL / QIZIL / SARIQ DOIRALAR)
+   ========================================================================== */
+.analysis-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.analysis-hint-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--danger-soft);
+    color: var(--danger-color);
+    border: 1px solid #fecaca;
+}
+
+.analysis-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.visual-analysis-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.analysis-q-item {
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    transition: all 0.18s ease;
+}
+
+.analysis-q-item.clickable-wrong {
+    cursor: pointer;
+}
+
+.analysis-q-item.clickable-wrong:hover {
+    border-color: #fca5a5;
+    background: #fff5f5;
+}
+
+.analysis-q-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.analysis-q-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    flex: 1;
+}
+
+.analysis-circle-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #ffffff;
+    flex-shrink: 0;
+    border: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.analysis-circle-dot.dot-green {
+    background: #10b981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+}
+
+.analysis-circle-dot.dot-red {
+    background: #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+    cursor: pointer;
+}
+
+.analysis-circle-dot.dot-red:hover {
+    transform: scale(1.12);
+}
+
+.analysis-circle-dot.dot-yellow {
+    background: #f59e0b;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+    cursor: pointer;
+}
+
+.analysis-answer-reveal {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--success-soft);
+    border: 1px solid #a7f3d0;
+    color: var(--success-color);
+    font-weight: 700;
+    font-size: 15px;
+    animation: onboardingStepEnter 0.2s ease;
+}
+
+/* ==========================================================================
+   ONLINE TEST VAQTIDAGI ISHTIROKCHILAR STRIP VA PODIUM REYTINGI
+   ========================================================================== */
+.live-participants-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 4px;
+    margin: 8px 0 4px 0;
+}
+
+.live-strip-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 5px;
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    font-size: 13.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.live-strip-chip.answered-now {
+    background: var(--success-soft);
+    border-color: #a7f3d0;
+    color: var(--success-color);
+}
+
+.podium-rankings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ranking-row-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.perfect-gold-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.22);
+}
+
+/* ==========================================================================
+   ADMIN PANELI: FOYDALANUVCHILAR KARTALARI, QIDIRUV VA REKLAMA FORMASI
+   ========================================================================== */
+.admin-filters-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.admin-search-box {
+    flex: 1.4;
+    min-width: 240px;
+}
+
+.admin-filter-selects {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 260px;
+}
+
+.admin-filter-selects select {
+    flex: 1;
+    min-width: 170px;
+}
+
+.admin-users-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+}
+
+.admin-user-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.admin-user-card.is-blocked-card {
+    border-color: #fca5a5;
+    background: #fffafa;
+}
+
+.admin-user-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-user-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.admin-user-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    font-size: 13.5px;
+}
+
+.admin-meta-line {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-meta-line span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+.admin-meta-line strong {
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+.admin-user-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+.ad-upload-zone {
+    border: 2px dashed var(--accent-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    text-align: center;
+    background: var(--bg-secondary);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ad-upload-zone:focus,
+.ad-upload-zone:hover {
+    border-color: var(--accent-primary);
+    background: var(--accent-soft);
+}
+
+.ad-upload-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ad-preview-container {
+    margin-top: 14px;
+    text-align: center;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.ad-preview-image {
+    max-width: 100%;
+    max-height: 240px;
+    border-radius: 10px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.slider-presets-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.preset-chip {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.preset-chip.active,
+.preset-chip:hover {
+    background: var(--accent-primary);
+    color: #ffffff;
+    border-color: var(--accent-primary);
+}
+
+.ads-history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+
+/* ==========================================================================
+   3D ANIMATSIYALI BLOKLANGAN FOYDALANUVCHI EKRANI
+   ========================================================================== */
+.blocked-screen-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.98) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 2500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+    overflow-y: auto;
+}
+
+.blocked-modal-card {
+    width: 100%;
+    max-width: 580px;
+    max-height: 94vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 2px solid #fecaca;
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    animation: onboardingStepEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 3D Cube Scene */
+.cube-3d-scene {
+    width: 84px;
+    height: 84px;
+    margin: 6px auto 22px auto;
+    perspective: 500px;
+    position: relative;
+}
+
+.cube-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotate3DCube 8s infinite linear;
+}
+
+.cube-face {
+    position: absolute;
+    width: 84px;
+    height: 84px;
+    border-radius: 16px;
+    border: 2px solid rgba(220, 38, 38, 0.55);
+    background: linear-gradient(135deg, rgba(254, 226, 226, 0.92), rgba(254, 202, 202, 0.85));
+    color: var(--danger-color);
+    font-size: 26px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 16px rgba(220, 38, 38, 0.2);
+}
+
+.cube-front  { transform: rotateY(  0deg) translateZ(42px); }
+.cube-back   { transform: rotateY(180deg) translateZ(42px); }
+.cube-right  { transform: rotateY( 90deg) translateZ(42px); }
+.cube-left   { transform: rotateY(-90deg) translateZ(42px); }
+.cube-top    { transform: rotateX( 90deg) translateZ(42px); font-size: 15px; }
+.cube-bottom { transform: rotateX(-90deg) translateZ(42px); }
+
+@keyframes rotate3DCube {
+    0%   { transform: rotateX(-18deg) rotateY(0deg); }
+    50%  { transform: rotateX(18deg) rotateY(180deg); }
+    100% { transform: rotateX(-18deg) rotateY(360deg); }
+}
+
+.blocked-status-pill {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--danger-soft);
+    color: var(--danger-color);
+    border: 1px solid #fecaca;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+}
+
+.blocked-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--danger-color);
+    margin-bottom: 6px;
+}
+
+.blocked-subtitle {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    margin-bottom: 18px;
+}
+
+.blocked-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.blocked-detail-item {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.blocked-detail-item.full-span {
+    grid-column: 1 / -1;
+}
+
+.blocked-detail-label {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+.blocked-detail-value {
+    font-size: 15.5px;
+    color: var(--text-primary);
+}
+
+.blocked-detail-value.reason-highlight {
+    color: var(--danger-color);
+}
+
+.countdown-box {
+    text-align: center;
+    background: var(--danger-soft);
+    border-color: #fecaca;
+}
+
+.blocked-countdown-timer {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--danger-color);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+}
+
+.blocked-actions-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.blocked-appeal-form {
+    text-align: left;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    margin-bottom: 14px;
+}
+
+.blocked-appeals-list {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ==========================================================================
+   TOGGLE SWITCH, FORMS, MODALS, TIMERS, LOBBY, PODIUM & TOASTS
+   ========================================================================== */
+.ios-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.ios-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.ios-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #cbd5e1;
+    transition: 0.25s;
+    border-radius: 34px;
+}
+
+.ios-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    transition: 0.25s;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ios-switch input:checked + .ios-slider {
+    background-color: var(--success-color);
+}
+
+.ios-switch input:checked + .ios-slider:before {
+    transform: translateX(24px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1600;
+}
+
+.modal-box {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: onboardingStepEnter 0.24s ease;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.form-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+}
+
+.timer-bar-wrap {
+    width: 100%;
+    height: 10px;
+    background: var(--bg-secondary);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 12px 0 18px 0;
+    border: 1px solid var(--border-color);
+}
+
+.timer-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #10b981, #22c55e);
+    transition: width 0.35s linear, background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.timer-bar-fill.timer-green {
+    background: linear-gradient(90deg, #059669, #10b981);
+}
+
+.timer-bar-fill.timer-yellow {
+    background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.timer-bar-fill.timer-red,
+.timer-bar-fill.danger {
+    background: linear-gradient(90deg, #dc2626, #ef4444);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.38);
+}
+
+.play-option-btn {
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    text-align: left;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: all 0.16s ease;
+}
+
+.play-option-btn:hover:not(:disabled) {
+    border-color: var(--accent-primary);
+    background: var(--accent-soft);
+}
+
+.play-option-btn.selected {
+    border-color: var(--success-color);
+    background: var(--success-soft);
+    box-shadow: 0 0 0 1px var(--success-color);
+}
+
+.pin-display-box {
+    text-align: center;
+    padding: 20px;
+    background: var(--accent-soft);
+    border: 2px dashed var(--accent-primary);
+    border-radius: var(--radius-xl);
+    margin-bottom: 18px;
+}
+
+.pin-digits {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: var(--accent-primary);
+    font-variant-numeric: tabular-nums;
+    margin: 4px 0;
+}
+
+.pin-digits.masked-pin {
+    color: var(--text-muted);
+    letter-spacing: 10px;
+}
+
+.pin-timers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.pin-timer-pill {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.participants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.participant-pill {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.admin-control-dock {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    padding: 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    margin-top: 18px;
+}
+
+.leaderboard-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 380px;
+    height: 100vh;
+    background: var(--bg-primary);
+    border-left: 1px solid var(--border-strong);
+    box-shadow: -12px 0 32px rgba(15, 23, 42, 0.15);
+    z-index: 1050;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s ease;
+}
+
+.leaderboard-drawer.hidden-drawer {
+    transform: translateX(105%);
+}
+
+.podium-stage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 12px;
+    margin: 24px 0;
+    text-align: center;
+}
+
+.podium-spot {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 18px 18px 10px 10px;
+    padding: 16px 10px;
+    position: relative;
+}
+
+.podium-1 {
+    min-height: 205px;
+    border: 2px solid var(--gold-color);
+    background: linear-gradient(180deg, #fef3c7 0%, #ffffff 100%);
+    box-shadow: 0 8px 24px rgba(217, 119, 6, 0.18);
+}
+
+.podium-2 {
+    min-height: 170px;
+    border: 2px solid var(--silver-color);
+    background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 100%);
+}
+
+.podium-3 {
+    min-height: 150px;
+    border: 2px solid var(--bronze-color);
+    background: linear-gradient(180deg, #ffedd5 0%, #ffffff 100%);
+}
+
+.certificate-stickers-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.sticker-card {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px dashed var(--accent-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: stampPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes stampPop {
+    0% { transform: scale(1.2) rotate(-4deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.stats-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-metric-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-metric-label {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.stat-metric-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 4px;
+}
+
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.toast-container {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 390px;
+    width: calc(100% - 36px);
+    pointer-events: none;
+}
+
+.toast-item {
+    pointer-events: auto;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-strong);
+    border-left: 5px solid var(--accent-primary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-lg);
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: toastSlideIn 0.22s ease;
+}
+
+.toast-item.toast-success { border-left-color: var(--success-color); }
+.toast-item.toast-error   { border-left-color: var(--danger-color); }
+.toast-item.toast-warning { border-left-color: var(--warning-color); }
+
+@keyframes toastSlideIn {
+    from { transform: translateY(-10px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ==========================================================================
+   MOBIL VA IPHONE RESPONSIVE MOSLASHUVCHAN DIZAYN
+   ========================================================================== */
+@media (max-width: 860px) {
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        max-width: 84vw;
+        transform: translateX(-104%);
+        box-shadow: var(--shadow-lg);
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .app-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .mobile-only-btn,
+    .mobile-menu-trigger,
+    .header-brand-mobile {
+        display: inline-flex;
+    }
+
+    .app-main-workspace {
+        padding: 12px 12px calc(36px + env(safe-area-inset-bottom, 0px)) 12px;
+    }
+
+    .home-ad-layout.has-ad-image {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .onboarding-container {
+        padding: 24px 18px;
+    }
+
+    .app-header {
+        padding: 10px 12px;
+    }
+
+    .mobile-menu-label {
+        display: none;
+    }
+
+    .glass-card {
+        padding: 16px;
+    }
+
+    .quiz-card-actions {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .quiz-card-actions .quiz-delete-btn {
+        grid-column: 1 / -1;
+    }
+
+    .option-row {
+        grid-template-columns: 40px 40px 1fr 42px;
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .pin-digits {
+        font-size: 32px;
+        letter-spacing: 5px;
+    }
+
+    .podium-stage {
+        grid-template-columns: 1fr;
+    }
+
+    .podium-1, .podium-2, .podium-3 {
+        min-height: auto;
+    }
+
+    .blocked-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-users-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   ATEST v5.0 YANGILANISHLARI:
+   1. Qotirilgan (Sticky) Yuqori Navigatsiya Paneli va Mustaqil Kontent Scroll
+   2. Maxsus Bildirishnoma Belgisi (Kristal-Impuls + Qizil Nuqta)
+   3. Chap Yuqori 3D Suzuvchi Bildirishnomalar (7 soniya, Pufakchalar bilan)
+   4. Do'stlar Tizimi, Nickname Qidiruv va Online Testga Taklif Qilish
+   5. Yaratuvchi Maxsus "ALIMARDON" 3D Quyoshli Nishoni va Sovg'a Ramkalari
+   ========================================================================== */
+
+/* 1. STICKY HEADER VA MUSTAQIL SCROLL TIZIMI (2-bo'lim talabi) */
+.app-shell-layout {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    align-items: stretch;
+}
+
+.app-sidebar {
+    height: 100vh;
+    height: 100dvh;
+    flex-shrink: 0;
+}
+
+.app-main-workspace {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 0 !important;
+    position: relative;
+}
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: none;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.header-left-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.header-brand-sticky {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 3px 8px 3px 3px;
+    border-radius: 12px;
+    transition: background-color 0.15s ease;
+    user-select: none;
+}
+
+.header-brand-sticky:hover {
+    background: var(--bg-secondary);
+}
+
+.header-logo-badge-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+}
+
+.header-logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.header-three-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.header-three-nav .header-nav-pill {
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 5px 12px !important;
+    border-radius: 9px !important;
+    font-size: 14px !important;
+    font-weight: 700;
+    gap: 6px !important;
+    white-space: nowrap;
+    transform: none !important;
+}
+
+.header-three-nav .header-nav-pill.active {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #ffffff;
+    border-color: var(--accent-secondary);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+}
+
+/* 2. ZAMONAVIY QO'NG'IROQCHA (BELL NOTIFICATION) IKONKASI VA SONLI BADGE */
+.notif-bell-btn,
+.notif-crystal-btn {
+    position: relative;
+    color: var(--accent-primary);
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    border-color: var(--accent-border);
+    overflow: visible;
+}
+
+.notif-bell-btn:hover,
+.notif-crystal-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+}
+
+.atest-notif-bell-svg {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: top center;
+}
+
+.notif-bell-btn:hover .atest-notif-bell-svg {
+    transform: rotate(-12deg) scale(1.08);
+}
+
+.notif-bell-btn.has-unread-bell .atest-notif-bell-svg {
+    animation: bellSubtleSwing 2.8s infinite ease-in-out;
+}
+
+@keyframes bellSubtleSwing {
+    0%, 80%, 100% { transform: rotate(0deg); }
+    84% { transform: rotate(12deg); }
+    88% { transform: rotate(-10deg); }
+    92% { transform: rotate(7deg); }
+    96% { transform: rotate(-5deg); }
+}
+
+.notif-unread-badge,
+.notif-unread-red-dot {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.55);
+    animation: notifBadgePulse 2s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes notifBadgePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.18); }
+}
+
+.notif-modal-gem-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    flex-shrink: 0;
+}
+
+/* 3. CHAP YUQORI 3D SUZUVCHI BILDIRISHNOMALAR */
+.floating-3d-notif-stack {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 3300;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 390px;
+    width: calc(100% - 32px);
+    pointer-events: none;
+    perspective: 1000px;
+}
+
+.floating-3d-notif-card {
+    pointer-events: auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 14px 16px 16px 16px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(147, 197, 253, 0.8);
+    box-shadow:
+        0 18px 36px -8px rgba(15, 23, 42, 0.22),
+        0 4px 12px rgba(37, 99, 235, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transform-style: preserve-3d;
+    animation: floating3DIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.floating-3d-notif-card.notif-leaving {
+    animation: floating3DOut 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes floating3DIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(-40px, -16px, -30px) rotateX(10deg) rotateY(-12deg) scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
+    }
+}
+
+@keyframes floating3DOut {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(-48px, -10px, -20px) scale(0.92);
+    }
+}
+
+.floating-3d-notif-card.notif-theme-friend_request {
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.96) 0%, rgba(224, 231, 255, 0.95) 100%);
+    border-color: #93c5fd;
+}
+
+.floating-3d-notif-card.notif-theme-friend_accepted {
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.96) 0%, rgba(209, 250, 229, 0.95) 100%);
+    border-color: #6ee7b7;
+}
+
+.floating-3d-notif-card.notif-theme-test_invite {
+    background: linear-gradient(135deg, rgba(245, 243, 255, 0.97) 0%, rgba(224, 242, 254, 0.95) 100%);
+    border-color: #a78bfa;
+}
+
+.floating-3d-notif-card.notif-theme-admin_message,
+.floating-3d-notif-card.notif-theme-gift_frame {
+    background: linear-gradient(135deg, rgba(255, 251, 235, 0.97) 0%, rgba(254, 243, 199, 0.95) 100%);
+    border-color: #fbbf24;
+    box-shadow: 0 18px 38px -8px rgba(217, 119, 6, 0.28), inset 0 1px 2px #ffffff;
+}
+
+.floating-3d-notif-card.notif-theme-admin_ad {
+    background: linear-gradient(135deg, rgba(255, 247, 237, 0.97) 0%, rgba(239, 246, 255, 0.95) 100%);
+    border-color: #fdba74;
+}
+
+.notif-bubble {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(59, 130, 246, 0.14) 100%);
+    z-index: 0;
+    animation: floatBubbleMove 5s infinite ease-in-out;
+}
+
+.notif-bubble.b1 {
+    width: 48px;
+    height: 48px;
+    top: -12px;
+    right: -10px;
+}
+
+.notif-bubble.b2 {
+    width: 30px;
+    height: 30px;
+    bottom: 8px;
+    right: 42px;
+    animation-delay: 1.2s;
+}
+
+.notif-bubble.b3 {
+    width: 22px;
+    height: 22px;
+    top: 12px;
+    left: 45%;
+    animation-delay: 2.4s;
+}
+
+@keyframes floatBubbleMove {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-6px) scale(1.08); }
+}
+
+.floating-3d-notif-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.floating-3d-notif-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.floating-3d-notif-sender {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.floating-3d-notif-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.floating-3d-notif-msg {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.35;
+}
+
+.floating-3d-notif-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.floating-3d-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3.5px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), #10b981);
+    transform-origin: left center;
+    animation: notifTimerCountdown 7s linear forwards;
+}
+
+@keyframes notifTimerCountdown {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+/* 4. YARATUVCHI NISHONI VA PREMIUM SOVG'A RAMKALARI (GIFT BORDERS v6.0) */
+.alimardon-solar-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fde68a 45%, #f59e0b 100%);
+    border: 1.5px solid #d97706;
+    color: #78350f;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    box-shadow:
+        0 0 12px rgba(245, 158, 11, 0.45),
+        0 2px 6px rgba(180, 83, 9, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    position: relative;
+    overflow: hidden;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* Katta profil avatari uchun tashqi ramka qobig'i (.avatar-frame-shell) */
+.avatar-frame-shell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 4px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avatar-frame-shell[class*="avatar-frame-"] {
+    padding: 5.5px;
+}
+
+.avatar-frame-shell[class*="avatar-frame-"] .profile-avatar-large {
+    border: 2.5px solid #ffffff;
+}
+
+/* 1) QIROLLIK OLTIN RAMKASI (royal_gold) — 24K oltin-kehribar metallic qatlam va nafis yorug'lik */
+.avatar-frame-shell.avatar-frame-royal_gold {
+    background: conic-gradient(from 0deg, #b45309, #f59e0b, #fef08a, #fbbf24, #d97706, #fef08a, #b45309);
+    box-shadow:
+        0 0 0 2px #fffbeb,
+        0 0 0 3.5px rgba(217, 119, 6, 0.55),
+        0 6px 20px rgba(217, 119, 6, 0.38);
+    animation: giftGoldBreath 3.6s ease-in-out infinite;
+}
+
+.user-avatar-sm.avatar-frame-royal_gold,
+.admin-user-avatar.avatar-frame-royal_gold {
+    border: 2.5px solid #fbbf24;
+    box-shadow:
+        0 0 0 1.5px #ffffff,
+        0 0 0 3.5px #d97706,
+        0 3px 11px rgba(217, 119, 6, 0.42);
+}
+
+@keyframes giftGoldBreath {
+    0%, 100% {
+        box-shadow: 0 0 0 2px #fffbeb, 0 0 0 3.5px rgba(217, 119, 6, 0.55), 0 6px 18px rgba(217, 119, 6, 0.34);
+    }
+    50% {
+        box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px rgba(245, 158, 11, 0.8), 0 8px 24px rgba(245, 158, 11, 0.48);
+    }
+}
+
+/* 2) ZUMRAD KRISTAL RAMKASI (emerald_glow) — Zumrad va nefrit qirrali aurora ramka */
+.avatar-frame-shell.avatar-frame-emerald_glow {
+    background: conic-gradient(from 45deg, #065f46, #10b981, #a7f3d0, #34d399, #059669, #a7f3d0, #065f46);
+    box-shadow:
+        0 0 0 2px #ecfdf5,
+        0 0 0 3.5px rgba(16, 185, 129, 0.55),
+        0 6px 20px rgba(5, 150, 105, 0.36);
+    animation: giftEmeraldBreath 3.8s ease-in-out infinite;
+}
+
+.user-avatar-sm.avatar-frame-emerald_glow,
+.admin-user-avatar.avatar-frame-emerald_glow {
+    border: 2.5px solid #34d399;
+    box-shadow:
+        0 0 0 1.5px #ffffff,
+        0 0 0 3.5px #059669,
+        0 3px 11px rgba(5, 150, 105, 0.42);
+}
+
+@keyframes giftEmeraldBreath {
+    0%, 100% {
+        box-shadow: 0 0 0 2px #ecfdf5, 0 0 0 3.5px rgba(16, 185, 129, 0.55), 0 6px 18px rgba(5, 150, 105, 0.32);
+    }
+    50% {
+        box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px rgba(16, 185, 129, 0.82), 0 8px 24px rgba(16, 185, 129, 0.46);
+    }
+}
+
+/* 3) KIBER NEON RAMKASI (cyber_neon) — Zamonaviy moviy-binafsha-pushti kiber halqa */
+.avatar-frame-shell.avatar-frame-cyber_neon {
+    background: conic-gradient(from 90deg, #06b6d4, #6366f1, #d946ef, #8b5cf6, #22d3ee, #6366f1, #06b6d4);
+    box-shadow:
+        0 0 0 2px #f5f3ff,
+        0 0 0 3.5px rgba(139, 92, 246, 0.6),
+        0 6px 22px rgba(99, 102, 241, 0.4);
+    animation: giftCyberBreath 3.4s ease-in-out infinite;
+}
+
+.user-avatar-sm.avatar-frame-cyber_neon,
+.admin-user-avatar.avatar-frame-cyber_neon {
+    border: 2.5px solid #22d3ee;
+    box-shadow:
+        0 0 0 1.5px #ffffff,
+        0 0 0 3.5px #8b5cf6,
+        0 3px 12px rgba(139, 92, 246, 0.45);
+}
+
+@keyframes giftCyberBreath {
+    0%, 100% {
+        box-shadow: 0 0 0 2px #f5f3ff, 0 0 0 3.5px rgba(139, 92, 246, 0.58), 0 6px 18px rgba(99, 102, 241, 0.34);
+    }
+    50% {
+        box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px rgba(6, 182, 212, 0.78), 0 8px 24px rgba(139, 92, 246, 0.5);
+    }
+}
+
+/* 4) OLMOS YULDUZ RAMKASI (diamond_star) — Platina va osmon sapfiri olmos jilosi */
+.avatar-frame-shell.avatar-frame-diamond_star {
+    background: conic-gradient(from 180deg, #0284c7, #38bdf8, #e0f2fe, #818cf8, #7dd3fc, #e0f2fe, #0284c7);
+    box-shadow:
+        0 0 0 2px #f0f9ff,
+        0 0 0 3.5px rgba(56, 189, 248, 0.6),
+        0 6px 20px rgba(2, 132, 199, 0.36);
+    animation: giftDiamondBreath 3.6s ease-in-out infinite;
+}
+
+.user-avatar-sm.avatar-frame-diamond_star,
+.admin-user-avatar.avatar-frame-diamond_star {
+    border: 2.5px solid #7dd3fc;
+    box-shadow:
+        0 0 0 1.5px #ffffff,
+        0 0 0 3.5px #0284c7,
+        0 3px 11px rgba(2, 132, 199, 0.42);
+}
+
+@keyframes giftDiamondBreath {
+    0%, 100% {
+        box-shadow: 0 0 0 2px #f0f9ff, 0 0 0 3.5px rgba(56, 189, 248, 0.58), 0 6px 18px rgba(2, 132, 199, 0.32);
+    }
+    50% {
+        box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px rgba(56, 189, 248, 0.85), 0 8px 24px rgba(56, 189, 248, 0.48);
+    }
+}
+
+/* Sovg'a ramka nishonlari (Special Frame Badge Pills) */
+.special-frame-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.18);
+}
+
+.special-frame-pill.frame-pill-royal_gold {
+    background: linear-gradient(135deg, #fffbeb, #fde68a);
+    color: #92400e;
+    border-color: #f59e0b;
+}
+
+.special-frame-pill.frame-pill-emerald_glow {
+    background: linear-gradient(135deg, #ecfdf5, #a7f3d0);
+    color: #065f46;
+    border-color: #10b981;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.18);
+}
+
+.special-frame-pill.frame-pill-cyber_neon {
+    background: linear-gradient(135deg, #f5f3ff, #e0e7ff);
+    color: #5b21b6;
+    border-color: #8b5cf6;
+    box-shadow: 0 2px 6px rgba(139, 92, 246, 0.2);
+}
+
+.special-frame-pill.frame-pill-diamond_star {
+    background: linear-gradient(135deg, #f0f9ff, #bae6fd);
+    color: #075985;
+    border-color: #38bdf8;
+    box-shadow: 0 2px 6px rgba(56, 189, 248, 0.2);
+}
+
+/* 5. SODDALASHTIRILGAN PROFIL VA DO'STLAR TIZIMI KARTALARI */
+.profile-compact-pills-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.profile-compact-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pending-friend-requests-box {
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px dashed var(--accent-primary);
+    margin-bottom: 14px;
+}
+
+.friends-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 10px;
+}
+
+.friend-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.friend-item-card:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+}
+
+.friend-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+    cursor: pointer;
+}
+
+.friend-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.friend-item-sub {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+.friend-remove-x-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid #fecaca;
+    background: var(--danger-soft);
+    color: var(--danger-color);
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+
+.friend-remove-x-btn:hover {
+    background: var(--danger-color);
+    color: #ffffff;
+}
+
+.friends-search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 56vh;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.lobby-friends-invite-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+    border: 1px solid var(--accent-border);
+    margin-bottom: 16px;
+}
+
+.participant-pill.clickable-participant {
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.participant-pill.clickable-participant:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 6. BILDIRISHNOMALAR MENYUSI VA SOVG'A RAMKALAR TANLOVI */
+.notifications-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.notif-history-card {
+    padding: 13px 15px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    transition: all 0.16s ease;
+}
+
+.notif-history-card.unread-notif {
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+    border-color: #93c5fd;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+    cursor: pointer;
+}
+
+.notif-history-card.admin-notif-highlight {
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    border-color: #fcd34d;
+}
+
+.gift-frames-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.gift-frame-option-card {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: all 0.18s ease;
+}
+
+.gift-frame-option-card:hover,
+.gift-frame-option-card.active-frame {
+    border-color: var(--accent-primary);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 7. MOBIL VA IPHONE EKRANLARDA QOTIRILGAN HEADER VA MOSLASHUVCHANLIK */
+@media (max-width: 780px) {
+    .app-header {
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .header-left-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .header-three-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .header-three-nav .header-nav-pill {
+        flex: 1;
+        justify-content: center;
+        padding: 5px 8px !important;
+        font-size: 13px !important;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+    }
+
+    .role-pill {
+        font-size: 12px;
+        padding: 4px 9px;
+    }
+
+    .floating-3d-notif-stack {
+        top: 10px;
+        left: 10px;
+        width: calc(100% - 20px);
+        max-width: 360px;
+    }
+}
+
+
+/* ==========================================================================
+   v6.0 QO'SHIMCHALARI: 3D TESTCOIN OLTIN TANGASI VA USERNAME TAHRIRLASH
+   ========================================================================== */
+.testcoin-hero-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, rgba(254, 243, 199, 0.85) 0%, rgba(255, 251, 235, 0.96) 50%, rgba(254, 215, 170, 0.55) 100%);
+    border: 1.5px solid #f59e0b;
+    box-shadow: 0 12px 28px -10px rgba(217, 119, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    position: relative;
+    overflow: hidden;
+}
+
+.testcoin-left-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.testcoin-3d-coin {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    padding: 5px;
+    background: conic-gradient(from 45deg, #fbbf24, #f59e0b, #fde68a, #b45309, #fbbf24, #fef08a, #d97706, #fbbf24);
+    box-shadow:
+        0 8px 18px rgba(180, 83, 9, 0.36),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(146, 64, 14, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    animation: testcoinFloat 3.4s ease-in-out infinite;
+    will-change: transform;
+}
+
+.testcoin-3d-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fef08a 0%, #fbbf24 42%, #d97706 84%, #92400e 100%);
+    border: 2px dashed rgba(255, 255, 255, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(146, 64, 14, 0.45);
+}
+
+.testcoin-symbol {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #78350f;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8), 0 -1px 1px rgba(120, 53, 15, 0.35);
+    z-index: 2;
+}
+
+.testcoin-shine {
+    position: absolute;
+    top: -40%;
+    left: -60%;
+    width: 48%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    transform: rotate(25deg);
+    animation: testcoinShineSweep 4.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes testcoinFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.03); }
+}
+
+@keyframes testcoinShineSweep {
+    0%, 20% { left: -75%; opacity: 0; }
+    35% { opacity: 1; }
+    55%, 100% { left: 135%; opacity: 0; }
+}
+
+.testcoin-label-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    background: linear-gradient(90deg, #d97706, #b45309);
+    color: #ffffff;
+}
+
+.testcoin-balance-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.testcoin-balance-value {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #92400e;
+    font-variant-numeric: tabular-nums;
+}
+
+.testcoin-unit-text {
+    font-size: 17px;
+    font-weight: 800;
+    color: #b45309;
+}
+
+.testcoin-sub-desc {
+    font-size: 13.5px;
+    color: #78350f;
+    margin: 4px 0 0 0;
+}
+
+.testcoin-rules-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.testcoin-rule-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    color: #78350f;
+    white-space: nowrap;
+}
+
+.testcoin-rule-pill.gold-pill {
+    background: linear-gradient(90deg, #fef3c7, #fde68a);
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.testcoin-earned-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 1px solid #f59e0b;
+    color: #92400e;
+}
+
+.profile-username-bar {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.profile-username-badge {
+    font-size: 14px;
+    color: var(--accent-primary);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 8px;
+}
+
+.profile-username-editor-box {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-color);
+}
+
+
+/* ==========================================================================
+   v7.0 PROFESSIONAL DEVELOPMENT & OPTIMIZATION QO'SHIMCHALARI:
+   1. Yagona Z-Index Boshqaruv Tizimi (Header, Sidebar, Reyting Drawer, Modallar)
+   2. Focus Mode (Test ishlash va Test yaratishda yuqori navigatsiya elementlarini yashirish,
+      faqat Atest logotipi va Uch chiziqli hamburger menyuni qoldirish)
+   3. Jonli Reyting (Live Leaderboard) mobil va desktop safe-area moslashuvi
+   4. Test ishlash oynasida javob variantlari shriftini va uzun matnlarni optimallashtirish
+   5. Bildirishnomalar dizayni va Premium Ramkalar (Royal Gold, Emerald, Cyber Neon, Diamond)
+   6. Fayldan Import (.TXT, .DOCX, .PDF), Avto-saqlash va Admin Online Status
+   ========================================================================== */
+
+:root {
+    --z-header: 900;
+    --z-sidebar-backdrop: 1300;
+    --z-sidebar-drawer: 1350;
+    --z-leaderboard-backdrop: 1500;
+    --z-leaderboard-drawer: 1550;
+    --z-modal-backdrop: 1700;
+    --z-blocked-screen: 2500;
+    --z-toast: 3100;
+    --z-floating-notif: 3300;
+}
+
+.app-header {
+    z-index: var(--z-header) !important;
+}
+
+/* 3 & 6-BO'LIM TALABLARI: Test ishlash va Test yaratish oynasida
+   yuqoridagi doimiy navigatsiya elementlari yashiriladi,
+   faqat Atest logotipi va uch chiziqli menyu (hamburger menu) o'z joyida qoladi! */
+body.atest-focus-mode .app-header .header-three-nav,
+body.atest-focus-mode .app-header .header-actions {
+    display: none !important;
+}
+
+body.atest-focus-mode .app-header {
+    padding: 8px 14px !important;
+    margin-bottom: 12px !important;
+    justify-content: flex-start !important;
+}
+
+body.atest-focus-mode .app-header .header-left-group {
+    width: auto !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+}
+
+/* Focus mode (Test ishlash va Test yaratish) vaqtida uch chiziqli menyu barcha ekranlarda ko'rinadi
+   va bosilganda chap tomondan silliq animatsiya bilan asosiy menyu ochiladi */
+body.atest-focus-mode .mobile-menu-trigger,
+body.atest-focus-mode .mobile-only-btn {
+    display: inline-flex !important;
+}
+
+body.atest-focus-mode .app-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 280px !important;
+    max-width: 85vw !important;
+    transform: translateX(-105%);
+    z-index: var(--z-sidebar-drawer) !important;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+body.atest-focus-mode .app-sidebar.mobile-open {
+    transform: translateX(0) !important;
+}
+
+.sidebar-backdrop {
+    z-index: var(--z-sidebar-backdrop) !important;
+}
+
+@media (max-width: 860px) {
+    .app-sidebar {
+        z-index: var(--z-sidebar-drawer) !important;
+    }
+}
+
+/* 3-BO'LIM: JONLI REYTING OYNASI (MOBILE & DESKTOP Z-INDEX VA SAFE-AREA YECHIMI) */
+.leaderboard-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: var(--z-leaderboard-backdrop);
+    animation: viewFadeSlide 0.2s ease;
+}
+
+.leaderboard-drawer {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 390px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(20px + env(safe-area-inset-bottom, 0px)) 18px !important;
+    z-index: var(--z-leaderboard-drawer) !important;
+    background: var(--bg-primary);
+    box-shadow: -14px 0 38px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.leaderboard-drawer #close-leaderboard-drawer-btn {
+    min-width: 42px;
+    min-height: 42px;
+    border-radius: 12px;
+    background: var(--danger-soft);
+    border: 1px solid #fecaca;
+    color: var(--danger-color);
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.leaderboard-drawer #close-leaderboard-drawer-btn:hover {
+    background: var(--danger-color);
+    color: #ffffff;
+}
+
+/* Jonli reyting ochilganda yuqoridagi header umuman ko'rinmasligi va X tugmasini to'smasligi kafolatlanadi */
+body.leaderboard-drawer-open .app-header {
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+}
+
+.modal-backdrop {
+    z-index: var(--z-modal-backdrop) !important;
+}
+
+/* 5-BO'LIM: TEST ISHLASH OYNASIDA SAVOL MATNI VA JAVOB VARIANTLARINI OPTIMALLASHTIRISH */
+#solo-q-text,
+#multi-q-text {
+    font-size: 19.5px !important;
+    line-height: 1.48 !important;
+    font-weight: 700;
+    color: var(--text-primary);
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    margin-bottom: 14px !important;
+}
+
+#solo-options-box.options-list,
+#multi-options-box.options-list {
+    gap: 10px !important;
+}
+
+.play-option-btn {
+    width: 100%;
+    min-height: 48px !important;
+    height: auto !important;
+    padding: 11px 14px !important;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    text-align: left;
+    font-size: 15.5px !important;
+    line-height: 1.42 !important;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start !important;
+    justify-content: space-between;
+    gap: 10px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.play-option-btn > span:first-child {
+    flex: 1;
+    min-width: 0;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+}
+
+.play-option-btn .opt-check-indicator,
+.play-option-btn > span:last-child {
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 640px) {
+    #solo-q-text,
+    #multi-q-text {
+        font-size: 17.5px !important;
+        line-height: 1.42 !important;
+    }
+
+    .play-option-btn {
+        font-size: 14.5px !important;
+        line-height: 1.38 !important;
+        padding: 10px 12px !important;
+        min-height: 44px !important;
+        gap: 8px !important;
+    }
+
+    #view-solo-play .glass-card,
+    #view-multi-play .glass-card {
+        padding: 14px 12px !important;
+    }
+}
+
+/* 7.3-BO'LIM: BILDIRISHNOMA DIZAYNI VA PREMIUM RAMKALAR (FLOATING + MODAL CARDS) */
+.floating-3d-notif-card.notif-frame-none,
+.notif-history-card.notif-frame-none {
+    background: #ffffff;
+    border: 1.5px solid var(--border-color);
+}
+
+.floating-3d-notif-card.notif-frame-royal_gold,
+.notif-history-card.notif-frame-royal_gold {
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 60%, #fef3c7 100%) !important;
+    border: 1.5px solid #f59e0b !important;
+    box-shadow: 0 10px 26px -6px rgba(217, 119, 6, 0.25), inset 0 1px 0 #ffffff !important;
+}
+
+.floating-3d-notif-card.notif-frame-emerald_glow,
+.notif-history-card.notif-frame-emerald_glow {
+    background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 60%, #d1fae5 100%) !important;
+    border: 1.5px solid #10b981 !important;
+    box-shadow: 0 10px 26px -6px rgba(5, 150, 105, 0.24), inset 0 1px 0 #ffffff !important;
+}
+
+.floating-3d-notif-card.notif-frame-cyber_neon,
+.notif-history-card.notif-frame-cyber_neon {
+    background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 60%, #e0f2fe 100%) !important;
+    border: 1.5px solid #8b5cf6 !important;
+    box-shadow: 0 10px 26px -6px rgba(139, 92, 246, 0.26), inset 0 1px 0 #ffffff !important;
+}
+
+.floating-3d-notif-card.notif-frame-diamond_star,
+.notif-history-card.notif-frame-diamond_star {
+    background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 60%, #e0f2fe 100%) !important;
+    border: 1.5px solid #38bdf8 !important;
+    box-shadow: 0 10px 26px -6px rgba(2, 132, 199, 0.24), inset 0 1px 0 #ffffff !important;
+}
+
+/* Yengil va batareyani tejovchi jilvalanish (shimmer) effekti */
+.floating-3d-notif-card[class*="notif-frame-royal_gold"]::after,
+.floating-3d-notif-card[class*="notif-frame-emerald_glow"]::after,
+.floating-3d-notif-card[class*="notif-frame-cyber_neon"]::after,
+.floating-3d-notif-card[class*="notif-frame-diamond_star"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: premiumNotifShimmer 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes premiumNotifShimmer {
+    0%, 25% { left: -100%; }
+    55%, 100% { left: 160%; }
+}
+
+/* 8-BO'LIM: «FAYLDAN IMPORT» TUGMASI, DRAG & DROP VA MODAL DIZAYNI */
+.home-import-btn {
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: 1.5px solid #10b981;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    color: #065f46;
+    font-weight: 700;
+    font-size: 15.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.16);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.home-import-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
+}
+
+.home-import-btn .import-arrow-anim {
+    display: inline-flex;
+    animation: importArrowBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes importArrowBounce {
+    0%, 100% { transform: translateY(-1px); }
+    50% { transform: translateY(2px); }
+}
+
+.nav-item.nav-import-btn {
+    border: 1px dashed #10b981;
+    background: var(--success-soft);
+    color: var(--success-color);
+}
+
+.nav-item.nav-import-btn:hover {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.import-dropzone-box {
+    border: 2px dashed var(--accent-primary);
+    border-radius: var(--radius-lg);
+    padding: 26px 18px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--accent-soft) 0%, #ffffff 100%);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.import-dropzone-box.drag-over,
+.import-dropzone-box:hover {
+    border-color: var(--success-color);
+    background: linear-gradient(180deg, var(--success-soft) 0%, #ffffff 100%);
+    transform: translateY(-1px);
+}
+
+.import-drop-icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid var(--accent-border);
+    color: var(--accent-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.import-bounce-arrow {
+    animation: importArrowBounce 2s ease-in-out infinite;
+}
+
+.import-progress-wrap {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.import-format-guide-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.import-sample-code {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    line-height: 1.45;
+}
+
+.import-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.import-stat-box {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.import-stat-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+.import-stat-val {
+    font-size: 16.5px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.import-notice-banner {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-secondary);
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.import-error-banner {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--danger-soft);
+    border: 1px solid #fecaca;
+    color: var(--danger-color);
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* 4-BO'LIM: AVTOMATIK SAQLASH INDIKATORI VA QORALAMALAR RO'YXATI */
+.autosave-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--success-soft);
+    color: var(--success-color);
+    border: 1px solid #a7f3d0;
+}
+
+.autosave-status-pill.saving {
+    background: var(--warning-soft);
+    color: var(--warning-color);
+    border-color: #fde68a;
+}
+
+.autosave-status-pill.error {
+    background: var(--danger-soft);
+    color: var(--danger-color);
+    border-color: #fecaca;
+}
+
+.drafts-selector-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.draft-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.draft-item-row.selected-draft {
+    border-color: var(--accent-primary);
+    background: var(--accent-soft);
+}
+
+.resume-banners-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.resume-banner-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid #f59e0b;
+    box-shadow: var(--shadow-sm);
+}
+
+.step-pill.has-error-pill {
+    border-color: var(--danger-color);
+    background: var(--danger-soft);
+    color: var(--danger-color);
+}
+
+.step-pill.has-error-pill.active {
+    background: var(--danger-color);
+    color: #ffffff;
+}
+
+/* 10-BO'LIM: ADMIN PANELIDA FOYDALANUVCHINING OXIRGI FAOLLIGI (ONLINE STATUS BADGE) */
+.user-presence-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.user-presence-pill.is-online {
+    background: var(--success-soft);
+    color: var(--success-color);
+    border: 1px solid #a7f3d0;
+}
+
+.user-presence-pill.is-offline {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.presence-dot-green {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    display: inline-block;
+}
+
+.presence-dot-gray {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #94a3b8;
+    display: inline-block;
+}
+
+
+/* ==========================================================================
+   v8.0 MAJOR MODERNIZATION & UI/UX ENHANCEMENTS
+   - 2-bo'lim: Fayldan import menyusidagi animatsiya va ramka sinxronizatsiyasi (scroll compositing fix)
+   - 5-bo'lim: Bildirishnomalar markazidagi tasdiqlash modal oynasi (z-index: 2850, blur backdrop)
+   - 6-bo'lim: Testni bekor qilish va davom ettirish oynasi (Modern iOS UI dizayn)
+   - 7-bo'lim: Test ishlash jarayonida sariq tanlov, yashil/qizil reveal va to'g'ri javob animatsiyasi
+   - 9 & 10-bo'lim: Top-3 Reyting, 3D Token (TestCoin) animatsiyasi va Profil Token balansi
+   - 11-bo'lim: Yuqori menyuda iPhone uslubidagi silliq harakatlanuvchi indikator (Animated Navigation Indicator)
+   - 12-bo'lim: Matn nusxalash va tasodifiy belgilashni selektiv cheklash
+   - 13-bo'lim: Mobil qurilmalarda 5+ savol scroll va swipe muammosini ildizidan hal qilish (Adaptive UI)
+   - 14-bo'lim: Foydalanuvchilardan taklif va murojaatlar qabul qilish tizimi (Chat UI)
+   - 15-bo'lim: GPU-accelerated animatsiyalar va prefers-reduced-motion qo'llab-quvvatlash
+   ========================================================================== */
+
+:root {
+    --z-confirm-modal: 2850;
+}
+
+/* 2-BO'LIM: FAYLDAN IMPORT MENYUSIDAGI ANIMATSIYA VA RAMKANING SCROLL VAQTIDA AJRALIB KETMASLIGI */
+.home-import-btn,
+.nav-item.nav-import-btn,
+#file-import-modal .modal-box,
+.import-dropzone-box,
+.import-drop-icon-circle {
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+}
+
+.home-import-btn,
+.nav-item.nav-import-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.home-import-btn .import-arrow-anim,
+.nav-item.nav-import-btn .nav-icon,
+.import-drop-icon-circle .import-bounce-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    animation: importSyncPulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+
+.import-dropzone-box {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    contain: layout paint;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.import-dropzone-box:hover,
+.import-dropzone-box.drag-over {
+    transform: translate3d(0, 0, 0) !important;
+    box-shadow: 0 10px 26px -8px rgba(16, 185, 129, 0.25);
+}
+
+.import-drop-icon-circle {
+    position: relative;
+    z-index: 1;
+    margin: 0 auto 4px auto;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.import-dropzone-box:hover .import-drop-icon-circle,
+.import-dropzone-box.drag-over .import-drop-icon-circle {
+    border-color: var(--success-color);
+    color: var(--success-color);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.12);
+}
+
+@keyframes importSyncPulse {
+    0%, 100% {
+        transform: translate3d(0, 1px, 0);
+    }
+    50% {
+        transform: translate3d(0, -2px, 0);
+    }
+}
+
+.home-import-btn:hover {
+    transform: translate3d(0, -1.5px, 0);
+}
+
+/* 5-BO'LIM: BILDIRISHNOMALAR MARKAZIDAGI MODAL OYNASI USTIDA OCHILUVCHI TASDIQLASH OYNASI */
+#confirm-action-modal.confirm-top-layer-backdrop {
+    z-index: var(--z-confirm-modal, 2850) !important;
+    background: rgba(15, 23, 42, 0.56) !important;
+    backdrop-filter: blur(8px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+    padding: 16px;
+}
+
+#confirm-action-modal .confirm-top-layer-box {
+    position: relative;
+    z-index: calc(var(--z-confirm-modal, 2850) + 1) !important;
+    box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.7) inset !important;
+    animation: iosModalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.notif-single-delete-btn {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--danger-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+}
+
+.notif-single-delete-btn:hover {
+    background: var(--danger-color);
+    color: #ffffff;
+    border-color: var(--danger-color);
+    transform: scale(1.05);
+}
+
+.notif-single-delete-btn:active {
+    transform: scale(0.95);
+}
+
+/* 6-BO'LIM: TESTNI BEKOR QILISH VA DAVOM ETTIRISH OYNASI — MODERN iOS UI DIZAYNI */
+.ios-modern-dialog {
+    border-radius: 26px !important;
+    padding: 26px 24px !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+    border: 1px solid rgba(226, 232, 240, 0.95) !important;
+    box-shadow: 0 24px 54px -12px rgba(15, 23, 42, 0.26), 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+}
+
+.ios-dialog-glow-badge {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px auto;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid #fcd34d;
+    color: #d97706;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px -6px rgba(217, 119, 6, 0.24);
+}
+
+.ios-dialog-glow-badge.ios-danger-glow {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border-color: #fca5a5;
+    color: var(--danger-color);
+    box-shadow: 0 10px 24px -6px rgba(220, 38, 38, 0.22);
+}
+
+.ios-dialog-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-border);
+    margin-bottom: 8px;
+}
+
+.ios-dialog-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.ios-dialog-subtitle {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    line-height: 1.48;
+    margin-bottom: 20px;
+}
+
+.ios-modern-action-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.ios-action-btn {
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease, background 0.18s ease;
+}
+
+.ios-action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.ios-action-btn:active {
+    transform: scale(0.98);
+}
+
+.ios-btn-continue {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border-color: #047857;
+    box-shadow: 0 10px 22px -6px rgba(5, 150, 105, 0.38);
+}
+
+.ios-btn-continue:hover {
+    box-shadow: 0 14px 28px -6px rgba(5, 150, 105, 0.48);
+    filter: brightness(1.03);
+}
+
+.ios-btn-cancel-test {
+    background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+    color: #be123c;
+    border-color: #fda4af;
+    box-shadow: 0 6px 16px -6px rgba(225, 29, 72, 0.15);
+}
+
+.ios-btn-cancel-test:hover {
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    color: #ffffff;
+    border-color: #be123c;
+    box-shadow: 0 12px 24px -6px rgba(225, 29, 72, 0.35);
+}
+
+.ios-btn-icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.ios-btn-cancel-test .ios-btn-icon-circle {
+    background: rgba(225, 29, 72, 0.12);
+}
+
+.ios-btn-cancel-test:hover .ios-btn-icon-circle {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.ios-btn-text-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.ios-btn-text-col strong {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ios-btn-text-col small {
+    font-size: 12.5px;
+    opacity: 0.88;
+    line-height: 1.25;
+}
+
+.ios-confirm-buttons-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ios-confirm-btn {
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 15px;
+    font-size: 15.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.ios-confirm-btn:hover {
+    transform: translateY(-1.5px);
+}
+
+.ios-confirm-btn:active {
+    transform: scale(0.97);
+}
+
+.ios-confirm-secondary {
+    background: #f1f5f9;
+    color: var(--text-primary);
+    border-color: #cbd5e1;
+}
+
+.ios-confirm-secondary:hover {
+    background: #e2e8f0;
+}
+
+.ios-confirm-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    border-color: #b91c1c;
+    box-shadow: 0 8px 20px -6px rgba(220, 38, 38, 0.42);
+}
+
+.ios-confirm-danger:hover {
+    box-shadow: 0 12px 24px -6px rgba(220, 38, 38, 0.52);
+}
+
+/* Home sahifasidagi saqlangan testni davom ettirish / bekor qilish banner tugmalari ham iOS uslubida */
+.resume-banner-card {
+    border-radius: 20px !important;
+    padding: 16px 20px !important;
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%) !important;
+    border: 1.5px solid #fbbf24 !important;
+    box-shadow: 0 10px 26px -10px rgba(217, 119, 6, 0.2) !important;
+}
+
+.ios-pill-continue-btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 13px;
+    border: 1px solid #059669;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px -4px rgba(5, 150, 105, 0.35);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ios-pill-continue-btn:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 8px 18px -4px rgba(5, 150, 105, 0.45);
+}
+
+.ios-pill-continue-btn:active {
+    transform: scale(0.97);
+}
+
+.ios-pill-cancel-btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 13px;
+    border: 1.5px solid #fda4af;
+    background: #fff1f2;
+    color: #e11d48;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.ios-pill-cancel-btn:hover {
+    background: #e11d48;
+    color: #ffffff;
+    border-color: #be123c;
+    transform: translateY(-1.5px);
+}
+
+.ios-pill-cancel-btn:active {
+    transform: scale(0.97);
+}
+
+@keyframes iosModalPopIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* 7-BO'LIM: TEST ISHLASH JARAYONIDA JAVOBLARNI KO'RSATISH TIZIMI
+   - Online rejimda: Tanlangan variant sariq rang va sariq ramka (.selected-pending-yellow)
+   - Vaqt tugagach / hamma belgilagach yoki Solo rejimda darhol:
+     To'g'ri javob = yashil (.option-reveal-correct), Noto'g'ri tanlov = qizil (.option-reveal-wrong) */
+.play-option-btn.selected-pending-yellow {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+    border: 2px solid #f59e0b !important;
+    color: #92400e !important;
+    box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.28) !important;
+}
+
+.play-option-btn.selected-pending-yellow .opt-check-indicator,
+.play-option-btn.selected-pending-yellow > span:last-child {
+    color: #d97706 !important;
+}
+
+.play-option-btn.option-reveal-correct {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+    border: 2px solid #10b981 !important;
+    color: #065f46 !important;
+    box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.3) !important;
+    animation: answerRevealPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.play-option-btn.option-reveal-correct .opt-check-indicator,
+.play-option-btn.option-reveal-correct > span:last-child {
+    color: #059669 !important;
+}
+
+.play-option-btn.option-reveal-wrong {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%) !important;
+    border: 2px solid #ef4444 !important;
+    color: #991b1b !important;
+    box-shadow: 0 8px 20px -4px rgba(239, 68, 68, 0.28) !important;
+    animation: answerWrongShake 0.36s ease;
+}
+
+.play-option-btn.option-reveal-wrong .opt-check-indicator,
+.play-option-btn.option-reveal-wrong > span:last-child {
+    color: #dc2626 !important;
+}
+
+.answer-reveal-banner {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    animation: answerRevealPop 0.26s ease;
+}
+
+.answer-reveal-banner.reveal-ok {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 1.5px solid #10b981;
+    color: #065f46;
+}
+
+.answer-reveal-banner.reveal-err {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border: 1.5px solid #ef4444;
+    color: #991b1b;
+}
+
+@keyframes answerRevealPop {
+    0% { transform: scale(0.98); opacity: 0.85; }
+    50% { transform: scale(1.015); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes answerWrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* 9 & 10-BO'LIM: PROFIL TOKEN BALANSI VA ONLINE TEST TOP-3 TOKEN 3D ANIMATSIYASI */
+.profile-token-balance-card {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+    border: 1.5px solid #f59e0b;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 20px -8px rgba(217, 119, 6, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.profile-token-coin-3d {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fef08a 0%, #fbbf24 55%, #d97706 100%);
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(180, 83, 9, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    animation: tokenCoinSpinFloat 3.6s ease-in-out infinite;
+}
+
+.profile-token-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.profile-token-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #92400e;
+}
+
+.profile-token-amount-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.profile-token-inline-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.profile-token-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #78350f;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.profile-token-unit {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #b45309;
+}
+
+.podium-token-celebration {
+    margin: 16px auto 10px auto;
+    padding: 16px 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    box-shadow: 0 14px 34px -10px rgba(217, 119, 6, 0.34), inset 0 1px 0 #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+    animation: answerRevealPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.podium-token-3d-orb {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: conic-gradient(from 30deg, #fbbf24, #f59e0b, #fef08a, #d97706, #fbbf24);
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 8px 20px rgba(180, 83, 9, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    animation: tokenCoin3dCelebration 2.6s ease-in-out infinite;
+}
+
+@keyframes tokenCoinSpinFloat {
+    0%, 100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-2.5px) rotateY(18deg); }
+}
+
+@keyframes tokenCoin3dCelebration {
+    0%, 100% { transform: translateY(0) rotateY(0deg) scale(1); }
+    50% { transform: translateY(-4px) rotateY(25deg) scale(1.07); }
+}
+
+.podium-token-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1.5px solid #f59e0b;
+    color: #92400e;
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.18);
+}
+
+/* 11-BO'LIM: YUQORI MENYUDA IPHONE USLUBIDAGI HARAKATLANUVCHI INDIKATOR (ANIMATED NAVIGATION INDICATOR) */
+.header-three-nav {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 2px !important;
+    padding: 4px !important;
+    border-radius: 14px !important;
+    background: rgba(241, 245, 249, 0.92) !important;
+    border: 1px solid rgba(203, 213, 225, 0.85) !important;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    isolation: isolate;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.header-three-nav .nav-sliding-indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    will-change: transform, width;
+}
+
+.header-three-nav.has-indicator .nav-sliding-indicator {
+    opacity: 1;
+}
+
+.header-three-nav .header-nav-pill {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--text-secondary);
+    transition: color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.header-three-nav .header-nav-pill .lucide-icon {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-three-nav .header-nav-pill span {
+    display: inline-block;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), font-weight 0.2s ease;
+}
+
+.header-three-nav .header-nav-pill.active {
+    color: #ffffff !important;
+}
+
+.header-three-nav:not(.has-indicator) .header-nav-pill.active {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)) !important;
+}
+
+.header-three-nav .header-nav-pill.active span {
+    transform: scale(1.045);
+}
+
+.header-three-nav .header-nav-pill.active .lucide-icon {
+    transform: scale(1.08);
+}
+
+/* 12-BO'LIM: SAYTDAN MATN NUSXALASH VA TASODIFIY BELGILASHNI SELEKTIV CHEKLASH */
+body,
+.app-header,
+.app-sidebar,
+.nav-item,
+.btn,
+.icon-btn,
+.play-option-btn,
+.step-pill,
+.meta-badge,
+.question-badge,
+.role-pill,
+.user-chip,
+.podium-spot,
+.ranking-row-card,
+.quiz-card,
+.stat-metric-card,
+.home-hero-card,
+.testcoin-hero-banner {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Muhim istisnolar: Input, Textarea va tahrirlanadigan maydonlarda matn kiritish va belgilash 100% ishlaydi */
+input,
+textarea,
+select,
+[contenteditable="true"],
+.form-input,
+.question-textarea,
+.opt-input,
+.import-sample-code,
+.support-msg-bubble {
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    user-select: text !important;
+}
+
+/* 13-BO'LIM: MOBIL QURILMALARDA 5+ TEST SAVOLLARINI SURISH (SCROLL / SWIPE) VA ADAPTIVE UI YECHIMI */
+.question-stepper {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 4px 8px 4px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    touch-action: pan-x;
+    max-width: 100%;
+}
+
+.question-stepper::-webkit-scrollbar {
+    height: 5px;
+}
+
+.question-stepper::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 999px;
+}
+
+.question-List-sidebar {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.question-editor-card,
+#view-solo-play .glass-card,
+#view-multi-play .glass-card {
+    touch-action: pan-y;
+}
+
+@media (max-width: 780px) {
+    .app-shell-layout {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: visible;
+    }
+
+    .app-main-workspace {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-y: visible;
+        padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .question-List-sidebar {
+        position: sticky;
+        top: 56px;
+        z-index: 40;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .step-pill {
+        min-height: 38px;
+        padding: 6px 11px;
+        font-size: 13.5px;
+    }
+
+    #view-solo-play .glass-card,
+    #view-multi-play .glass-card {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}
+
+/* 14-BO'LIM: FOYDALANUVCHILARDAN TAKLIF VA MUROJAATLAR TIZIMI (SIDEBAR + CHAT UI) */
+.nav-support-footer-btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+    border: 1.5px solid #93c5fd !important;
+    color: var(--accent-secondary) !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.nav-support-footer-btn:hover,
+.nav-support-footer-btn.active {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)) !important;
+    color: #ffffff !important;
+    border-color: var(--accent-secondary) !important;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.support-chat-icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-support-footer-btn:hover .support-chat-icon-box,
+.nav-support-footer-btn.active .support-chat-icon-box {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.support-nav-text-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.support-nav-sub {
+    font-size: 11.5px;
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+.support-toolbar-card {
+    padding: 12px 16px !important;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.support-workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 920px) {
+    .support-workspace-grid {
+        grid-template-columns: 340px 1fr;
+        align-items: stretch;
+    }
+}
+
+.support-tickets-list-panel {
+    padding: 14px !important;
+    display: flex;
+    flex-direction: column;
+    max-height: 620px;
+}
+
+.support-panel-header {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 15px;
+}
+
+.support-tickets-scroll {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.support-ticket-item {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.support-ticket-item:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
+}
+
+.support-ticket-item.active-ticket {
+    background: var(--accent-soft);
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.support-ticket-item.unread-ticket {
+    border-left: 4px solid var(--accent-primary);
+}
+
+.support-chat-panel {
+    padding: 18px !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 460px;
+    max-height: 620px;
+}
+
+.support-chat-empty {
+    margin: auto;
+    text-align: center;
+    padding: 28px 16px;
+}
+
+.support-chat-active {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.support-chat-top-bar {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.support-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.support-msg-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 84%;
+}
+
+.support-msg-row.msg-own {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.support-msg-row.msg-other {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.support-msg-bubble {
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.support-msg-row.msg-own .support-msg-bubble {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.support-msg-row.msg-other .support-msg-bubble {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-bottom-left-radius: 4px;
+}
+
+.support-msg-row.msg-admin-highlight .support-msg-bubble {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 1.5px solid #10b981;
+    color: #065f46;
+}
+
+.support-msg-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    padding: 0 4px;
+}
+
+.support-chat-composer {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.support-chat-composer textarea {
+    flex: 1;
+    min-height: 46px;
+    max-height: 110px;
+    resize: vertical;
+}
+
+/* 15-BO'LIM: PREFERS-REDUCED-MOTION QO'LLAB-QUVVATLASH */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ==========================================================================
+   v9.0 FULL-STACK UPGRADE & MODERNIZATION STYLES (SECTIONS 5 - 24)
+   ========================================================================== */
+
+/* 5.1-BO'LIM: YUQORI MENYU ENG O'NG QISMIDAGI KICHIK ZAMONAVIY "TAKLIF VA MUROJAAT" TUGMASI
+   Ortiqcha yumaloq fon, katta ramka yoki qalin chegarasiz; tabiiy zamonaviy ikonka bilan */
+.header-support-minimal-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 5px 8px !important;
+    border-radius: 8px !important;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+}
+
+.header-support-minimal-btn:hover,
+.header-support-minimal-btn.active {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--accent-primary) !important;
+    transform: translateY(-1px);
+}
+
+.header-support-minimal-icon {
+    width: 17px;
+    height: 17px;
+    color: var(--accent-primary);
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-support-minimal-btn:hover .header-support-minimal-icon {
+    transform: scale(1.08);
+}
+
+.header-support-minimal-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+@media (max-width: 560px) {
+    .header-support-minimal-text {
+        font-size: 11.5px;
+    }
+    .header-support-minimal-btn {
+        padding: 4px 6px !important;
+        gap: 4px;
+    }
+}
+
+/* 5.2-BO'LIM: PROFIL MA'LUMOTLARINI UCH CHIZIQLI MENYU (SIDEBAR) ICHIGA KO'CHIRISH
+   Yuqorida profil rasmi, yonida profil nomi, pastroqda kichik hajmda ro'yxatdan o'tish holati */
+.sidebar-profile-compact-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    margin: 0 0 12px 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(248, 250, 252, 0.96), rgba(239, 246, 255, 0.75));
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sidebar-profile-compact-card:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.sidebar-user-avatar {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 15px !important;
+    flex-shrink: 0;
+}
+
+.sidebar-user-info-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+}
+
+.sidebar-user-name {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: var(--text-primary);
+    line-height: 1.2;
+    max-width: 155px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Ro'yxatdan o'tish belgisining o'lchami profil nomidan ancha kichik bo'lishi kerak */
+.sidebar-role-pill-sm {
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    padding: 1.5px 7px !important;
+    min-height: 18px !important;
+    border-radius: 999px !important;
+    gap: 3px !important;
+    line-height: 1.15 !important;
+}
+
+.sidebar-role-pill-sm svg,
+.sidebar-role-pill-sm .lucide-icon {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+.sidebar-profile-chevron {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+/* 7-BO'LIM: MENYUDA "MENING TESTLARIM" OSTIDAGI ZAMONAVIY QIDIRUV MAYDONI */
+.my-quizzes-search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 520px;
+    margin: -4px 0 18px 0;
+}
+
+.my-quizzes-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.my-quizzes-search-input {
+    width: 100%;
+    padding: 10px 40px 10px 42px !important;
+    min-height: 44px !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    border: 1.5px solid var(--border-color) !important;
+    font-size: 14.5px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.my-quizzes-search-input:focus {
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12) !important;
+    outline: none;
+}
+
+.my-quizzes-search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+/* 9, 10, 11-BO'LIMLAR: ONLINE XONADA IXCHAM 6 XONALI PIN KOD VA QR KOD DIZAYNI */
+.pin-display-box.pin-display-compact {
+    padding: 14px 18px !important;
+    margin-bottom: 16px !important;
+    border-radius: 18px !important;
+}
+
+.pin-display-box.pin-display-compact .pin-digits {
+    font-size: clamp(28px, 4.5vw, 40px) !important;
+    letter-spacing: 8px !important;
+    margin: 6px 0 8px 0 !important;
+    line-height: 1.15 !important;
+}
+
+.lobby-qr-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px auto 10px auto;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--accent-border);
+    max-width: 280px;
+}
+
+.lobby-qr-frame {
+    width: 152px;
+    height: 152px;
+    padding: 8px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1.5px solid #dbeafe;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lobby-qr-frame svg,
+.lobby-qr-frame img,
+.lobby-qr-frame canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    shape-rendering: crispEdges;
+}
+
+.lobby-qr-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+}
+
+.lobby-qr-hint {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* 12.1 & 12.2-BO'LIMLAR: TEST YARATISH BO'LIMIDA MOBIL SWIPE VA DESKTOP VERTIKAL SCROLL */
+@media (min-width: 781px) {
+    .creator-layout {
+        align-items: flex-start;
+    }
+
+    .question-List-sidebar {
+        position: sticky;
+        top: 76px;
+        max-height: calc(100vh - 104px);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .question-stepper {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+        gap: 7px;
+        max-height: calc(100vh - 170px);
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 4px 6px 8px 2px;
+        scroll-behavior: smooth;
+        overscroll-behavior: contain;
+    }
+
+    .question-stepper::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .question-stepper::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.55);
+        border-radius: 999px;
+    }
+}
+
+/* 13 & 14-BO'LIMLAR: TESTNI BOSHLASH SOZLAMALARI OYNASI VA SAVOLLAR ORALIG'I */
+.start-mode-switch-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 5px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    margin-bottom: 14px;
+}
+
+.start-mode-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.start-mode-tab.active {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+.question-range-config-box {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    margin-bottom: 8px;
+}
+
+.question-range-inputs-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.range-field-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.range-mini-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.range-num-input {
+    min-height: 38px !important;
+    padding: 6px 10px !important;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px !important;
+}
+
+.range-dash-sep {
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-bottom: 8px;
+}
+
+.range-summary-pill {
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    text-align: center;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+}
+
+.unique-combo-highlight-row {
+    border-color: var(--accent-border) !important;
+    background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%) !important;
+}
+
+/* 17.2-BO'LIM: IPHONE VA KOMPYUTERDA BIR XIL KO'RINUVCHI YAGONA 3D OLTIN TANGA (GOLD COIN) */
+.atest-gold-coin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fef08a 0%, #facc15 38%, #eab308 68%, #b45309 100%);
+    border: 1.5px solid #fde047;
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 3px rgba(146, 64, 14, 0.55),
+        0 2px 6px rgba(217, 119, 6, 0.35);
+    color: #78350f;
+    font-weight: 800;
+    font-size: 9.5px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    vertical-align: middle;
+    flex-shrink: 0;
+    user-select: none;
+    position: relative;
+}
+
+.atest-gold-coin-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    border-radius: 50%;
+    border: 1px dashed rgba(120, 53, 15, 0.35);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 800;
+    color: #78350f;
+    text-shadow: 0 1px 0 rgba(254, 240, 138, 0.8);
+}
+
+.atest-gold-coin-sm {
+    width: 20px;
+    height: 20px;
+    font-size: 8.5px;
+}
+
+.atest-gold-coin-lg {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+    border-width: 2px;
+}
+
+/* 20-BO'LIM: QUM SOATIGA O'XSHASH SILLIQ KAMAYUVCHI VAQT CHIZIG'I */
+.timer-bar-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 999px;
+}
+
+.timer-bar-fill.smooth-sandglass-bar {
+    transition: none !important;
+    will-change: width, background;
+    transform: translateZ(0);
+}
+
+
+/* ==========================================================================
+   v9.2 FULL-STACK PROFESSIONAL OVERHAUL STYLES:
+   - 5-bo'lim: iPhone iOS Liquid Glass Button Design (Specular Reflection & Water Ripple)
+   - 4-bo'lim: Solo Test Minimalistik Pause/Play Ikonka Tugmasi va Videopleyer Boshqaruvi
+   - 2 & 6-bo'limlar: Savollar soni tezkor tanlash chiplari va Kombinatorik Kafolat banneri
+   - 7-bo'lim: Yuqori kontrastli Standart QR-kod ramkasi va Zoom modali
+   - 8-bo'lim: Online va Solo yakunida savolma-savol ochiluvchi to'liq javoblar tahlili
+   ========================================================================== */
+
+/* 5-BO'LIM: LIQUID GLASS BUTTON DESIGN (iPhone / iOS 26 uslubida) */
+.btn-primary,
+.btn-success,
+.btn-secondary,
+.btn-warning,
+.btn-danger,
+.solo-pause-icon-btn,
+.ios-action-btn,
+.start-mode-tab.active,
+.home-plus-btn,
+.home-import-btn,
+.liquid-glass-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.22s ease,
+        border-color 0.22s ease;
+    transform: translate3d(0, 0, 0);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Ichki yorug'lik (specular highlight) va yumshoq shisha refleksiyasi */
+.btn-primary::before,
+.btn-success::before,
+.btn-secondary::before,
+.btn-warning::before,
+.btn-danger::before,
+.solo-pause-icon-btn::before,
+.liquid-glass-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(255, 255, 255, 0.10) 42%,
+        rgba(255, 255, 255, 0.0) 60%,
+        rgba(255, 255, 255, 0.12) 100%
+    );
+    box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.62),
+        inset 0 -1px 1px rgba(15, 23, 42, 0.12);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Suv yuzasidagi to'lqin (Water Ripple) animatsiya qatlami */
+.btn-primary::after,
+.btn-success::after,
+.btn-secondary::after,
+.btn-warning::after,
+.btn-danger::after,
+.solo-pause-icon-btn::after,
+.liquid-glass-btn::after {
+    content: "";
+    position: absolute;
+    left: var(--ripple-x, 50%);
+    top: var(--ripple-y, 50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(255, 255, 255, 0.28) 45%,
+        rgba(255, 255, 255, 0) 72%
+    );
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.btn-secondary::after,
+.solo-pause-icon-btn::after {
+    background: radial-gradient(
+        circle,
+        rgba(37, 99, 235, 0.28) 0%,
+        rgba(59, 130, 246, 0.14) 48%,
+        rgba(37, 99, 235, 0) 74%
+    );
+}
+
+.liquid-ripple-active::after {
+    animation: liquidWaterWave 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes liquidWaterWave {
+    0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 0.92;
+    }
+    65% {
+        opacity: 0.45;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(22);
+        opacity: 0;
+    }
+}
+
+/* Liquid Glass ranglar va chegaradagi nozik yorug'lik */
+.btn-primary {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.93) 0%, rgba(29, 78, 216, 0.96) 100%);
+    border: 1px solid rgba(147, 197, 253, 0.48);
+    box-shadow:
+        0 8px 20px -4px rgba(37, 99, 235, 0.36),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.94) 0%, rgba(5, 150, 105, 0.97) 100%);
+    border: 1px solid rgba(110, 231, 183, 0.48);
+    box-shadow:
+        0 8px 20px -4px rgba(16, 185, 129, 0.34),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 245, 249, 0.92) 100%);
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.95);
+}
+
+/* Hover va bosilganda suyuqlikka o'xshash yumshoq deformatsiya (Elastic Liquid Press) */
+.btn-primary:hover:not(:disabled),
+.btn-success:hover:not(:disabled),
+.btn-warning:hover:not(:disabled),
+.btn-danger:hover:not(:disabled) {
+    transform: translate3d(0, -1.5px, 0) scale(1.01);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    transform: translate3d(0, -1px, 0);
+    border-color: rgba(147, 197, 253, 0.95);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(239, 246, 255, 0.92) 100%);
+}
+
+.btn-primary:active:not(:disabled),
+.btn-success:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
+.btn-warning:active:not(:disabled),
+.btn-danger:active:not(:disabled),
+.solo-pause-icon-btn:active:not(:disabled),
+.ios-action-btn:active:not(:disabled),
+.liquid-glass-btn:active:not(:disabled) {
+    transform: translate3d(0, 1px, 0) scale3d(0.968, 0.945, 1) !important;
+    transition-duration: 0.09s;
+}
+
+.btn > *,
+.solo-pause-icon-btn > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 4-BO'LIM: SOLO TEST PAUZA TUGMASI VA TUGMALAR JOYLASHUVI (MOBILE & DESKTOP) */
+.quiz-top-control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.quiz-top-info-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 180px;
+}
+
+.quiz-top-subtitle {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
+}
+
+.quiz-top-counter {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.quiz-top-actions-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+}
+
+.timer-pill-badge {
+    min-width: 66px;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Minimalistik, faqat zamonaviy ikonkali Solo Pause/Play tugmasi */
+.solo-pause-icon-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--accent-primary);
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.92) 0%, rgba(219, 234, 254, 0.85) 100%);
+    border: 1.5px solid rgba(147, 197, 253, 0.85);
+    box-shadow:
+        0 4px 12px rgba(37, 99, 235, 0.12),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.9);
+}
+
+.solo-pause-icon-btn:hover {
+    background: linear-gradient(135deg, rgba(219, 234, 254, 0.98) 0%, rgba(191, 219, 254, 0.92) 100%);
+    border-color: var(--accent-primary);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    transform: translateY(-1px);
+}
+
+.solo-pause-icon-btn.is-paused-active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border-color: #fde68a;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.34);
+}
+
+.btn-compact-control {
+    min-height: 40px !important;
+    padding: 6px 12px !important;
+    border-radius: 12px !important;
+    font-size: 13.5px !important;
+}
+
+/* Videopleyer uslubidagi Solo Pause boshqaruv banneri */
+.solo-pause-player-banner {
+    margin: 4px 0 16px 0;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 251, 235, 0.96) 0%, rgba(254, 243, 199, 0.92) 100%);
+    border: 1.5px solid #f59e0b;
+    box-shadow: 0 10px 26px rgba(245, 158, 11, 0.14);
+    text-align: center;
+    animation: viewFadeSlide 0.22s ease;
+}
+
+.solo-pause-player-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #92400e;
+    margin-bottom: 4px;
+}
+
+.solo-pause-pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+}
+
+.solo-pause-player-desc {
+    font-size: 13.5px;
+    color: #b45309;
+    margin-bottom: 12px;
+}
+
+.solo-pause-player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.solo-play-card.solo-is-paused #solo-options-box {
+    opacity: 0.52;
+    pointer-events: none;
+    filter: grayscale(0.25);
+    user-select: none;
+}
+
+.solo-play-card.solo-is-paused #solo-submit-answer-btn {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Online va Lobby boshqaruv tugmalari moslashuvchanligi (4.4-band) */
+.admin-control-dock {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px !important;
+    margin-top: 16px !important;
+}
+
+#lobby-admin-actions {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px !important;
+}
+
+@media (max-width: 520px) {
+    .quiz-top-control-bar {
+        gap: 8px;
+    }
+    .quiz-top-subtitle {
+        max-width: 155px;
+        font-size: 12.5px;
+    }
+    .quiz-top-counter {
+        font-size: 16.5px;
+    }
+    .btn-compact-control span {
+        display: none;
+    }
+    .btn-compact-control {
+        width: 40px !important;
+        min-width: 40px !important;
+        padding: 0 !important;
+        justify-content: center;
+    }
+    .admin-control-dock {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* 2 & 6-BO'LIMLAR: SAVOLLAR SONI TEZKOR CHIPLARI VA KOMBINATORIK KAFOLAT BANNERI */
+.qcount-presets-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 4px 0 8px 0;
+}
+
+.qcount-preset-btn {
+    padding: 5px 11px !important;
+    min-height: 32px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    cursor: pointer;
+}
+
+.qcount-preset-btn.active {
+    background: var(--accent-primary) !important;
+    color: #ffffff !important;
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+}
+
+.combo-math-guarantee-banner {
+    margin-top: 6px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.combo-math-guarantee-banner.combo-math-ok {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.combo-math-guarantee-banner.combo-math-warn {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+/* 7-BO'LIM: YUQORI KONTRASTLI STANDART QR KOD VA ZOOM ELEMENTLARI */
+.lobby-qr-frame {
+    width: 192px !important;
+    height: 192px !important;
+    padding: 10px !important;
+    background: #ffffff !important;
+    border-radius: 14px !important;
+    border: 2px solid #0f172a !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+    cursor: zoom-in;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lobby-qr-frame:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18) !important;
+}
+
+.lobby-qr-frame.qr-zoomed {
+    width: 268px !important;
+    height: 268px !important;
+    cursor: zoom-out;
+}
+
+/* 8-BO'LIM: SAVOLMA-SAVOL JAVOBLAR TAHLILI (SOLO VA ONLINE UCHUN YAGONA INTERAKTIV DIZAYN) */
+.analysis-q-item.clickable-question {
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+}
+
+.analysis-q-item.clickable-question:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.analysis-circle-dot.dot-unanswered {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1.5px solid #f59e0b;
+}
+
+.analysis-options-breakdown {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.analysis-opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.analysis-opt-row.opt-row-correct {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #065f46;
+}
+
+.analysis-opt-row.opt-row-user-wrong {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.analysis-opt-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.analysis-opt-row.opt-row-correct .analysis-opt-tag {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.analysis-opt-row.opt-row-user-wrong .analysis-opt-tag {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ==========================================================================
+   ATEST v9.3 — ZAMONAVIY 3D CARTOON PRESS-EFFECT TUGMALAR TIZIMI (17-BO'LIM)
+   60 FPS GPU-tezlashtirilgan (transform + opacity), transition: all ishlatilmaydi!
+   ========================================================================== */
+
+:root {
+    --btn-3d-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --btn-3d-press: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn,
+.btn-primary,
+.btn-success,
+.btn-warning,
+.btn-danger,
+.btn-secondary,
+.btn-danger-outline,
+.ios-action-btn,
+.solo-pause-icon-btn,
+.header-nav-pill,
+.icon-btn {
+    position: relative;
+    transform: translate3d(0, 0, 0);
+    transition:
+        transform 0.18s var(--btn-3d-spring),
+        box-shadow 0.18s var(--btn-3d-press),
+        filter 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease !important;
+    will-change: transform;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 17.1 & 17.2: Vazifasiga mos 3D Cartoon ranglar, gradientlar va pastki hajmli qatlam */
+.btn-primary {
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+    border: 1.5px solid #1d4ed8 !important;
+    color: #ffffff !important;
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+        0 4px 0 #1e40af,
+        0 8px 16px -4px rgba(37, 99, 235, 0.35) !important;
+}
+
+.btn-success {
+    background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%) !important;
+    border: 1.5px solid #15803d !important;
+    color: #ffffff !important;
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+        0 4px 0 #166534,
+        0 8px 16px -4px rgba(22, 163, 74, 0.35) !important;
+}
+
+.btn-warning {
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important;
+    border: 1.5px solid #d97706 !important;
+    color: #ffffff !important;
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+        0 4px 0 #b45309,
+        0 8px 16px -4px rgba(245, 158, 11, 0.35) !important;
+}
+
+.btn-danger {
+    background: linear-gradient(180deg, #f87171 0%, #ef4444 100%) !important;
+    border: 1.5px solid #dc2626 !important;
+    color: #ffffff !important;
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+        0 4px 0 #991b1b,
+        0 8px 16px -4px rgba(239, 68, 68, 0.35) !important;
+}
+
+.btn-secondary {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+    border: 1.5px solid #cbd5e1 !important;
+    color: var(--text-primary) !important;
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+        0 4px 0 #cbd5e1,
+        0 7px 14px -4px rgba(15, 23, 42, 0.1) !important;
+}
+
+.icon-btn,
+.solo-pause-icon-btn {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 3px 0 #cbd5e1,
+        0 6px 12px -3px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Sichqoncha ustiga kelganda (HOVER) */
+@media (hover: hover) {
+    .btn-primary:hover:not(:disabled) {
+        transform: translate3d(0, -2px, 0) !important;
+        filter: brightness(1.05);
+        box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+            0 6px 0 #1e40af,
+            0 12px 22px -4px rgba(37, 99, 235, 0.42) !important;
+    }
+    .btn-success:hover:not(:disabled) {
+        transform: translate3d(0, -2px, 0) !important;
+        filter: brightness(1.05);
+        box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+            0 6px 0 #166534,
+            0 12px 22px -4px rgba(22, 163, 74, 0.42) !important;
+    }
+    .btn-warning:hover:not(:disabled) {
+        transform: translate3d(0, -2px, 0) !important;
+        filter: brightness(1.05);
+        box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+            0 6px 0 #b45309,
+            0 12px 22px -4px rgba(245, 158, 11, 0.42) !important;
+    }
+    .btn-danger:hover:not(:disabled) {
+        transform: translate3d(0, -2px, 0) !important;
+        filter: brightness(1.05);
+        box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+            0 6px 0 #991b1b,
+            0 12px 22px -4px rgba(239, 68, 68, 0.42) !important;
+    }
+    .btn-secondary:hover:not(:disabled),
+    .icon-btn:hover:not(:disabled),
+    .solo-pause-icon-btn:hover:not(:disabled) {
+        transform: translate3d(0, -2px, 0) !important;
+        box-shadow:
+            inset 0 1.5px 0 #ffffff,
+            0 5px 0 #94a3b8,
+            0 10px 18px -4px rgba(15, 23, 42, 0.14) !important;
+    }
+}
+
+/* Bosilganda (ACTIVE — 3D Fizik Bosilish Effekti) */
+.btn-primary:active:not(:disabled) {
+    transform: translate3d(0, 3px, 0) scale(0.982) !important;
+    transition-duration: 0.06s !important;
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.18),
+        0 1px 0 #1e40af,
+        0 2px 6px rgba(37, 99, 235, 0.25) !important;
+}
+
+.btn-success:active:not(:disabled) {
+    transform: translate3d(0, 3px, 0) scale(0.982) !important;
+    transition-duration: 0.06s !important;
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.18),
+        0 1px 0 #166534,
+        0 2px 6px rgba(22, 163, 74, 0.25) !important;
+}
+
+.btn-warning:active:not(:disabled) {
+    transform: translate3d(0, 3px, 0) scale(0.982) !important;
+    transition-duration: 0.06s !important;
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.18),
+        0 1px 0 #b45309,
+        0 2px 6px rgba(245, 158, 11, 0.25) !important;
+}
+
+.btn-danger:active:not(:disabled) {
+    transform: translate3d(0, 3px, 0) scale(0.982) !important;
+    transition-duration: 0.06s !important;
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.18),
+        0 1px 0 #991b1b,
+        0 2px 6px rgba(239, 68, 68, 0.25) !important;
+}
+
+.btn-secondary:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.solo-pause-icon-btn:active:not(:disabled),
+.header-nav-pill:active:not(:disabled),
+.nav-item:active:not(:disabled) {
+    transform: translate3d(0, 3px, 0) scale(0.982) !important;
+    transition-duration: 0.06s !important;
+    box-shadow:
+        inset 0 2px 4px rgba(15, 23, 42, 0.1),
+        0 1px 0 #94a3b8,
+        0 2px 4px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* 17.4-BO'LIM: TEST JAVOB VARIANTLARINING ALOHIDA 3D DIZAYNI */
+.play-option-btn {
+    position: relative;
+    border-radius: 16px !important;
+    border: 2px solid #cbd5e1 !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        0 4px 0 #cbd5e1,
+        0 8px 16px -4px rgba(15, 23, 42, 0.08) !important;
+    transform: translate3d(0, 0, 0);
+    transition:
+        transform 0.18s var(--btn-3d-spring),
+        box-shadow 0.18s var(--btn-3d-press),
+        border-color 0.15s ease,
+        background-color 0.15s ease !important;
+    will-change: transform;
+}
+
+@media (hover: hover) {
+    .play-option-btn:hover:not(:disabled) {
+        transform: translate3d(0, -2px, 0) !important;
+        border-color: #60a5fa !important;
+        box-shadow:
+            inset 0 1.5px 0 #ffffff,
+            0 6px 0 #93c5fd,
+            0 12px 20px -4px rgba(37, 99, 235, 0.15) !important;
+    }
+}
+
+.play-option-btn:active:not(:disabled) {
+    transform: translate3d(0, 3px, 0) scale(0.988) !important;
+    transition-duration: 0.06s !important;
+    box-shadow:
+        inset 0 2px 4px rgba(15, 23, 42, 0.1),
+        0 1px 0 #94a3b8,
+        0 2px 5px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Tanlangan javob varianti (Solo va Online testda aniq 3D ajralib turadi, to'g'ri javobni oshkor qilmaydi) */
+.play-option-btn.selected,
+.play-option-btn.selected-pending-yellow,
+.play-option-btn.option-3d-selected {
+    background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%) !important;
+    border: 2px solid #eab308 !important;
+    color: #713f12 !important;
+    transform: translate3d(0, -1px, 0);
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.75),
+        0 4px 0 #ca8a04,
+        0 10px 20px -4px rgba(234, 179, 8, 0.32) !important;
+}
+
+.play-option-btn.selected .opt-check-indicator,
+.play-option-btn.selected-pending-yellow .opt-check-indicator,
+.play-option-btn.option-3d-selected .opt-check-indicator {
+    color: #b45309 !important;
+    transform: scale(1.12);
+}
+
+/* ==========================================================================
+   3-BO'LIM: KO'P JAVOBLI SAVOLLAR MAXSUS NAZORAT PANELI VA OGOHLANTIRISH OYNASI
+   ========================================================================== */
+.multi-selection-control-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1.5px solid #cbd5e1;
+    box-shadow: inset 0 1px 0 #ffffff, 0 3px 0 #e2e8f0;
+}
+
+.multi-sel-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+}
+
+.multi-sel-chip.chip-required {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.multi-sel-chip.chip-selected {
+    background: #fefce8;
+    color: #a16207;
+    border: 1px solid #fde047;
+}
+
+.multi-sel-chip.chip-state.state-empty {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+}
+
+.multi-sel-chip.chip-state.state-selected {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #6ee7b7;
+}
+
+.multi-sel-chip.chip-state.state-mismatch {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+}
+
+.multi-count-warning-toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 2px solid #f59e0b;
+    color: #92400e;
+    box-shadow: 0 4px 0 #d97706, 0 10px 22px rgba(245, 158, 11, 0.22);
+}
+
+.multi-count-warning-toast.warn-pop-anim {
+    animation: warnToastPopIn 0.26s var(--btn-3d-spring);
+}
+
+@keyframes warnToastPopIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -8px, 0) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.multi-warn-icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #fde68a;
+    color: #b45309;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.multi-warn-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.multi-warn-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #78350f;
+}
+
+.multi-warn-desc {
+    font-size: 13px;
+    font-weight: 600;
+    color: #92400e;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   6 & 10-BO'LIMLAR: REAL-TIME MONITORING PANELI, KATTA MODAL VA 2D ANIMATSIYALAR
+   ========================================================================== */
+.admin-compact-monitor-card {
+    margin: 12px 0;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+    border: 2px solid #93c5fd;
+    box-shadow: inset 0 1.5px 0 #ffffff, 0 4px 0 #60a5fa, 0 10px 20px -6px rgba(37, 99, 235, 0.2);
+    cursor: pointer;
+    transition: transform 0.18s var(--btn-3d-spring), box-shadow 0.18s ease;
+}
+
+.admin-compact-monitor-card:hover {
+    transform: translate3d(0, -2px, 0);
+}
+
+.admin-compact-monitor-card:active {
+    transform: translate3d(0, 2px, 0) scale(0.992);
+}
+
+.admin-compact-monitor-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.admin-compact-monitor-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    color: var(--text-primary);
+}
+
+.live-pulse-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+    animation: liveDotPulse 1.6s infinite ease-in-out;
+}
+
+@keyframes liveDotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.75; }
+}
+
+.admin-compact-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.admin-compact-stat-box {
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.admin-compact-stat-box .stat-num {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.admin-compact-stat-box .stat-lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.admin-compact-stat-box.stat-total .stat-num { color: #2563eb; }
+.admin-compact-stat-box.stat-answered .stat-num { color: #16a34a; }
+.admin-compact-stat-box.stat-unanswered .stat-num { color: #d97706; }
+.admin-compact-stat-box.stat-left .stat-num { color: #dc2626; }
+
+/* Katta / To'liq ekran Monitoring Modal Oynasi */
+.admin-monitor-modal-box {
+    max-width: 880px !important;
+    width: 96vw !important;
+    max-height: 90vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 20px !important;
+}
+
+.admin-monitor-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.monitor-view-tabs {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.monitor-view-tabs .btn.active {
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+    border-color: #1d4ed8 !important;
+}
+
+.admin-monitor-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.mon-sum-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mon-sum-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.mon-sum-item strong {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.mon-sum-item.sum-total strong { color: #2563eb; }
+.mon-sum-item.sum-answered strong { color: #16a34a; }
+.mon-sum-item.sum-unanswered strong { color: #d97706; }
+.mon-sum-item.sum-left strong { color: #dc2626; }
+
+/* 10-bo'lim: Savol va variantlarni kuzatish qutisi (unique_combination == false bo'lganda) */
+.admin-monitor-question-box {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+}
+
+.admin-obs-q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.admin-obs-q-text {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.admin-obs-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+}
+
+.admin-obs-option-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.admin-obs-opt-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 800;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.admin-unique-privacy-card {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #eff6ff;
+    border: 1.5px dashed #60a5fa;
+}
+
+.admin-monitor-participants-scroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+    min-height: 220px;
+    max-height: 52vh;
+}
+
+.admin-monitor-participant-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 2px 0 #e2e8f0;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.admin-monitor-participant-row.row-tier-lightning {
+    border-color: #facc15;
+    background: linear-gradient(90deg, #fefce8 0%, #ffffff 60%);
+}
+
+.admin-monitor-participant-row.row-tier-rocket {
+    border-color: #fb923c;
+    background: linear-gradient(90deg, #fff7ed 0%, #ffffff 60%);
+}
+
+.admin-monitor-participant-row.row-tier-turtle {
+    border-color: #34d399;
+    background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 60%);
+}
+
+.admin-monitor-participant-row.row-tier-baby {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.admin-monitor-participant-row.row-tier-left {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    opacity: 0.82;
+}
+
+.mon-row-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.mon-rank-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    color: #334155;
+    flex-shrink: 0;
+}
+
+.mon-rank-circle.rank-pos-1,
+.mon-rank-circle.rank-pos-2,
+.mon-rank-circle.rank-pos-3,
+.mon-rank-circle.rank-pos-4 {
+    background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+    color: #713f12;
+    box-shadow: 0 2px 0 #ca8a04;
+}
+
+.mon-rank-circle.rank-pos-5,
+.mon-rank-circle.rank-pos-6 {
+    background: linear-gradient(180deg, #fdba74 0%, #f97316 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 0 #c2410c;
+}
+
+.mon-rank-circle.rank-pos-7 {
+    background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%);
+    color: #064e3b;
+    box-shadow: 0 2px 0 #047857;
+}
+
+.mon-user-name-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+}
+
+.mon-user-sub-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.mon-row-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mon-status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.mon-status-pill.pill-answered { background: #dcfce7; color: #15803d; }
+.mon-status-pill.pill-waiting { background: #fef3c7; color: #b45309; }
+.mon-status-pill.pill-left { background: #fee2e2; color: #b91c1c; }
+.mon-status-pill.pill-disconnected { background: #ffedd5; color: #c2410c; }
+.mon-status-pill.pill-finished { background: #dbeafe; color: #1d4ed8; }
+
+.admin-monitor-modal-footer {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   6.3 & 6.4-BO'LIMLAR: 2D SVG ANIMATSIYALAR (CHAQMOQ, RAKETA, TOSHBAQA, CHAQALOQ)
+   ========================================================================== */
+.monitor-2d-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.anim-2d-stage {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* 1) 1–4-O'RIN: 2D ELEKTR CHAQMOG'I ANIMATSIYASI */
+.badge-tier-lightning {
+    background: linear-gradient(135deg, #fef9c3 0%, #fde047 100%);
+    border: 1.5px solid #eab308;
+    color: #854d0e;
+    box-shadow: 0 2px 10px rgba(234, 179, 8, 0.28);
+}
+
+.svg-2d-lightning .bolt-glow {
+    fill: rgba(56, 189, 248, 0.45);
+}
+
+.svg-2d-lightning .bolt-core {
+    fill: #facc15;
+    stroke: #0284c7;
+    stroke-width: 2;
+}
+
+.svg-2d-lightning .spark-dot {
+    fill: #38bdf8;
+}
+
+.anim-burst-active .svg-2d-lightning {
+    animation: lightningBoltFlash 0.55s ease-in-out 4;
+}
+
+.anim-burst-active .svg-2d-lightning .spark-dot {
+    animation: electricSparklePop 0.5s ease-in-out 4;
+}
+
+@keyframes lightningBoltFlash {
+    0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    35% { transform: scale(1.18) rotate(-5deg); filter: brightness(1.3); }
+    70% { transform: scale(0.95) rotate(4deg); filter: brightness(1.15); }
+}
+
+@keyframes electricSparklePop {
+    0%, 100% { transform: scale(0.5); opacity: 0.3; }
+    50% { transform: scale(1.35); opacity: 1; }
+}
+
+/* Ishtirokchining o'z qurilmasida qisqa vaqt ko'rinadigan Top 1–4 Chaqmoq effekti */
+.participant-lightning-burst {
+    margin-bottom: 12px;
+    animation: warnToastPopIn 0.28s var(--btn-3d-spring);
+}
+
+.own-lightning-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 100%);
+    border: 2px solid #eab308;
+    box-shadow: 0 4px 0 #ca8a04, 0 10px 20px rgba(234, 179, 8, 0.25);
+}
+
+.own-lightning-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #854d0e;
+}
+
+.own-lightning-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0369a1;
+}
+
+/* 2) 5–6-O'RIN: 2D RAKETA ANIMATSIYASI */
+.badge-tier-rocket {
+    background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+    border: 1.5px solid #f97316;
+    color: #9a3412;
+}
+
+.svg-2d-rocket .rocket-body {
+    fill: #ef4444;
+    stroke: #991b1b;
+    stroke-width: 1.8;
+}
+
+.svg-2d-rocket .rocket-fin {
+    fill: #2563eb;
+}
+
+.svg-2d-rocket .rocket-window {
+    fill: #bae6fd;
+    stroke: #1e3a8a;
+    stroke-width: 1.5;
+}
+
+.svg-2d-rocket .rocket-flame {
+    fill: #f59e0b;
+}
+
+.svg-2d-rocket .rocket-smoke {
+    fill: #94a3b8;
+    opacity: 0.7;
+}
+
+.anim-burst-active .svg-2d-rocket {
+    animation: rocketFlyLaunch 0.65s ease-in-out 4;
+}
+
+.anim-burst-active .svg-2d-rocket .rocket-flame {
+    animation: rocketFlameFlicker 0.25s infinite alternate;
+}
+
+@keyframes rocketFlyLaunch {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(3px, -3px, 0) scale(1.08); }
+}
+
+@keyframes rocketFlameFlicker {
+    0% { transform: scale(0.88); opacity: 0.8; }
+    100% { transform: scale(1.16); opacity: 1; }
+}
+
+/* 3) 7+ O'RIN: 2D TOSHBAQA ANIMATSIYASI */
+.badge-tier-turtle {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 1.5px solid #10b981;
+    color: #065f46;
+}
+
+.svg-2d-turtle .turtle-shell {
+    fill: #059669;
+    stroke: #064e3b;
+    stroke-width: 2;
+}
+
+.svg-2d-turtle .turtle-shell-rim {
+    stroke: #f59e0b;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.svg-2d-turtle .turtle-head,
+.svg-2d-turtle .turtle-leg {
+    fill: #34d399;
+    stroke: #065f46;
+    stroke-width: 1.5;
+}
+
+.svg-2d-turtle .turtle-eye {
+    fill: #0f172a;
+}
+
+.anim-burst-active .svg-2d-turtle {
+    animation: turtleWalkStep 0.8s ease-in-out 3;
+}
+
+@keyframes turtleWalkStep {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(3px, -1.5px, 0); }
+}
+
+/* 4) HALI JAVOB BERMAGANLAR: 2D EMAKLAYOTGAN CHAQALOQ ANIMATSIYASI */
+.badge-tier-baby {
+    background: #f1f5f9;
+    border: 1.5px solid #94a3b8;
+    color: #475569;
+}
+
+.svg-2d-baby .baby-head,
+.svg-2d-baby .baby-arm,
+.svg-2d-baby .baby-leg {
+    fill: #fed7aa;
+    stroke: #c2410c;
+}
+
+.svg-2d-baby .baby-curl {
+    stroke: #9a3412;
+}
+
+.svg-2d-baby .baby-body {
+    fill: #60a5fa;
+    stroke: #1d4ed8;
+    stroke-width: 1.6;
+}
+
+.anim-burst-active .svg-2d-baby {
+    animation: babyCrawlMove 1.1s ease-in-out infinite;
+}
+
+@keyframes babyCrawlMove {
+    0%, 100% { transform: translate3d(-1.5px, 0, 0) rotate(-2deg); }
+    50% { transform: translate3d(2px, -1.5px, 0) rotate(2deg); }
+}
+
+.badge-tier-left {
+    background: #fee2e2;
+    border: 1.5px solid #f87171;
+    color: #991b1b;
+}
+
+.live-strip-chip.participant-left-chip {
+    opacity: 0.6;
+    border-color: #fca5a5 !important;
+    background: #fef2f2 !important;
+}
+
+/* ==========================================================================
+   8-BO'LIM: UCH NUQTALI MENYU PROFIL KARTASI VA DO'ST QIDIRUV PRESENCE DIZAYNI
+   ========================================================================== */
+.sidebar-unified-profile-shell {
+    margin: 0 12px 12px 12px;
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    box-shadow: 0 3px 0 #e2e8f0;
+}
+
+.sidebar-unified-profile-shell .sidebar-profile-compact-card {
+    margin: 0 0 8px 0 !important;
+}
+
+.sidebar-profile-quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.sidebar-prof-action-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 6px 8px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+}
+
+.friend-avatar-presence-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.friend-avatar-status-dot {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+}
+
+.friend-avatar-status-dot.dot-online {
+    background: #10b981;
+}
+
+.friend-avatar-status-dot.dot-offline {
+    background: #94a3b8;
+}
+
+.friend-item-fullname {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Mobil qurilmalar uchun moslashuvchanlik */
+@media (max-width: 640px) {
+    .admin-compact-stats-grid,
+    .admin-monitor-summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .admin-monitor-modal-box {
+        padding: 14px !important;
+        max-height: 94vh !important;
+    }
+    .admin-monitor-participant-row {
+        padding: 9px 10px;
+    }
+}
+
+/* 17.5-BO'LIM: Reduced Motion rejimi yoqilgan qurilmalarda animatsiyalarni kamaytirish */
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn-primary,
+    .btn-success,
+    .btn-warning,
+    .btn-danger,
+    .btn-secondary,
+    .play-option-btn,
+    .anim-burst-active .svg-2d-lightning,
+    .anim-burst-active .svg-2d-rocket,
+    .anim-burst-active .svg-2d-turtle,
+    .anim-burst-active .svg-2d-baby,
+    .live-pulse-indicator {
+        animation: none !important;
+        transition: none !important;
+    }
+}
